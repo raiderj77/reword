@@ -560,9 +560,9 @@ export class RewordView extends ItemView {
 			this.renderWorkingBox();
 		});
 		select.addEventListener('blur', () => {
-			// Deferred, never synchronous: closing re-renders the box
-			// and moves the panel buttons mid-click, which eats the
-			// click that caused the blur (see core/dropdown.ts).
+			// Deferred past the in-flight click: closing re-renders
+			// the box and moves the panel buttons mid-click, which
+			// eats the click that caused the blur (core/dropdown.ts).
 			deferDropdownClose(
 				() => {
 					if (this.openDropdown?.swapId === swap.id) {
@@ -570,8 +570,15 @@ export class RewordView extends ItemView {
 						this.renderWorkingBox();
 					}
 				},
-				(run) => {
-					window.setTimeout(run, 0);
+				{
+					onNextMouseUp: (run) => {
+						activeDocument.addEventListener('mouseup', run, {
+							once: true,
+						});
+					},
+					onNextTick: (run) => {
+						window.setTimeout(run, 0);
+					},
 				},
 			);
 		});

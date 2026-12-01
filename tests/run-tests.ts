@@ -942,29 +942,45 @@ if (tapHelpSwap) {
 // Regression (1.4.1): a swap dropdown's blur closed it synchronously,
 // re-rendering the working box on mousedown and moving the panel's
 // buttons out from under the in-flight click, so "Another version"
-// silently did nothing at the bottom placement. The close must be
-// deferred past the click that caused the blur.
+// silently did nothing at the bottom placement. Even a one-tick
+// deferral loses, because the tick lands between mousedown and
+// mouseup. The close must wait for the next mouseup plus a tick,
+// which is after the click has been delivered.
 
 {
-	let scheduled: (() => void) | null = null;
+	let mouseUpRun: (() => void) | null = null;
+	let tickRun: (() => void) | null = null;
 	let closes = 0;
 	deferDropdownClose(
 		() => {
 			closes += 1;
 		},
-		(run) => {
-			scheduled = run;
+		{
+			onNextMouseUp: (run) => {
+				mouseUpRun = run;
+			},
+			onNextTick: (run) => {
+				tickRun = run;
+			},
 		},
 	);
 	check(
 		'dropdown close is not run synchronously on blur',
-		closes === 0 && scheduled !== null,
+		closes === 0 && mouseUpRun !== null && tickRun === null,
 	);
-	if (scheduled) {
-		const run: () => void = scheduled;
+	if (mouseUpRun) {
+		const run: () => void = mouseUpRun;
 		run();
 	}
-	check('dropdown close runs once when the tick flushes', closes === 1);
+	check(
+		'dropdown close still waits for the tick after mouseup',
+		closes === 0 && tickRun !== null,
+	);
+	if (tickRun) {
+		const run: () => void = tickRun;
+		run();
+	}
+	check('dropdown close runs once after mouseup and tick', closes === 1);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
