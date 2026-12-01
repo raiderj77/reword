@@ -1,0 +1,3441 @@
+{
+ "libraryVersion": "1.0.0",
+ "entries": [
+  {
+   "id": "bundled:thesis:01",
+   "title": "Direct central claim",
+   "section": "thesis",
+   "purposes": [
+    "position"
+   ],
+   "aliases": [
+    "central claim",
+    "main argument"
+   ],
+   "body": "I argue that [your claim] because [reason one] and [reason two].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[reason one]",
+     "label": "First reason",
+     "help": "Replace with your own wording for: reason one."
+    },
+    {
+     "token": "[reason two]",
+     "label": "Second reason",
+     "help": "Replace with your own wording for: reason two."
+    }
+   ],
+   "guidance": "Use when you can state the claim and its two strongest supports in one sentence.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:02",
+   "title": "Claim with scope",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "Within [scope], [your claim] holds because [reasoning].",
+   "placeholders": [
+    {
+     "token": "[scope]",
+     "label": "Scope",
+     "help": "Replace with your own wording for: scope."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    }
+   ],
+   "guidance": "Use to limit a claim to the cases your evidence actually covers.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:03",
+   "title": "Claim against a common reading",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "disagreement"
+   ],
+   "aliases": [],
+   "body": "Although [topic] is often described as [common reading], this essay argues that [your claim].",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[common reading]",
+     "label": "Common reading",
+     "help": "Replace with your own wording for: common reading."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    }
+   ],
+   "guidance": "Use when your thesis corrects a familiar description. Name the common reading fairly.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:04",
+   "title": "Three-part preview",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "This essay argues that [your claim]. It first examines [part one], then [part two], and finally [part three].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[part one]",
+     "label": "Part one",
+     "help": "Replace with your own wording for: part one."
+    },
+    {
+     "token": "[part two]",
+     "label": "Part two",
+     "help": "Replace with your own wording for: part two."
+    },
+    {
+     "token": "[part three]",
+     "label": "Part three",
+     "help": "Replace with your own wording for: part three."
+    }
+   ],
+   "guidance": "Use for longer essays where a roadmap helps the reader follow the structure.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:05",
+   "title": "Problem and answer",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "context"
+   ],
+   "aliases": [],
+   "body": "The problem is [problem]. This essay argues the best available answer is [your claim] because [reasoning].",
+   "placeholders": [
+    {
+     "token": "[problem]",
+     "label": "Problem",
+     "help": "Replace with your own wording for: problem."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    }
+   ],
+   "guidance": "Use when the essay answers a stated problem rather than only describing a topic.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:06",
+   "title": "Qualified claim",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "In most [cases], [your claim], provided that [condition].",
+   "placeholders": [
+    {
+     "token": "[cases]",
+     "label": "Cases",
+     "help": "Replace with your own wording for: cases."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[condition]",
+     "label": "Condition",
+     "help": "Replace with your own wording for: condition."
+    }
+   ],
+   "guidance": "Use when a condition keeps the claim accurate. Do not hide the condition.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:07",
+   "title": "Cause claim, carefully stated",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "evidence"
+   ],
+   "aliases": [],
+   "body": "The evidence reviewed here suggests that [factor] contributes to [outcome] by [mechanism].",
+   "placeholders": [
+    {
+     "token": "[factor]",
+     "label": "Factor",
+     "help": "Replace with your own wording for: factor."
+    },
+    {
+     "token": "[outcome]",
+     "label": "Outcome",
+     "help": "Replace with your own wording for: outcome."
+    },
+    {
+     "token": "[mechanism]",
+     "label": "Mechanism",
+     "help": "Replace with your own wording for: mechanism."
+    }
+   ],
+   "guidance": "Use for a contributory cause, not a sole cause, unless your evidence proves more.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:08",
+   "title": "Comparison claim",
+   "section": "thesis",
+   "purposes": [
+    "position"
+   ],
+   "aliases": [],
+   "body": "[option A] serves [goal] better than [option B] when [criterion] matters most.",
+   "placeholders": [
+    {
+     "token": "[option A]",
+     "label": "Option A",
+     "help": "Replace with your own wording for: option A."
+    },
+    {
+     "token": "[goal]",
+     "label": "Goal",
+     "help": "Replace with your own wording for: goal."
+    },
+    {
+     "token": "[option B]",
+     "label": "Option B",
+     "help": "Replace with your own wording for: option B."
+    },
+    {
+     "token": "[criterion]",
+     "label": "Criterion",
+     "help": "Replace with your own wording for: criterion."
+    }
+   ],
+   "guidance": "Use when the essay compares options against a named criterion.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:09",
+   "title": "Interpretive claim",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "Read closely, [text or event] is less about [surface subject] than about [deeper subject].",
+   "placeholders": [
+    {
+     "token": "[text or event]",
+     "label": "Text or event",
+     "help": "Replace with your own wording for: text or event."
+    },
+    {
+     "token": "[surface subject]",
+     "label": "Surface subject",
+     "help": "Replace with your own wording for: surface subject."
+    },
+    {
+     "token": "[deeper subject]",
+     "label": "Deeper subject",
+     "help": "Replace with your own wording for: deeper subject."
+    }
+   ],
+   "guidance": "Use for interpretive essays. The body must earn the deeper reading with details.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:10",
+   "title": "Claim plus significance",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "Establishing that [your claim] matters because it changes how [audience] should understand [topic].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[audience]",
+     "label": "Audience",
+     "help": "Replace with your own wording for: audience."
+    },
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    }
+   ],
+   "guidance": "Use when the stakes of the claim can be stated without exaggeration.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:11",
+   "title": "Two-sided claim",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "synthesis"
+   ],
+   "aliases": [],
+   "body": "[side A] explains [part of the issue], but [side B] better explains [other part], so [your claim].",
+   "placeholders": [
+    {
+     "token": "[side A]",
+     "label": "Side A",
+     "help": "Replace with your own wording for: side A."
+    },
+    {
+     "token": "[part of the issue]",
+     "label": "Part of the issue",
+     "help": "Replace with your own wording for: part of the issue."
+    },
+    {
+     "token": "[side B]",
+     "label": "Side B",
+     "help": "Replace with your own wording for: side B."
+    },
+    {
+     "token": "[other part]",
+     "label": "Other part",
+     "help": "Replace with your own wording for: other part."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    }
+   ],
+   "guidance": "Use when each side accounts for a different part of the issue.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:12",
+   "title": "Definition-based claim",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "If [term] means [your definition], then [case] counts as [term] because [reasoning].",
+   "placeholders": [
+    {
+     "token": "[term]",
+     "label": "Key term",
+     "help": "Replace with your own wording for: term."
+    },
+    {
+     "token": "[your definition]",
+     "label": "Your definition",
+     "help": "Replace with your own wording for: your definition."
+    },
+    {
+     "token": "[case]",
+     "label": "Case",
+     "help": "Replace with your own wording for: case."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    }
+   ],
+   "guidance": "Use when the argument turns on a definition. Defend the definition, do not just assert it.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:13",
+   "title": "Policy claim",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "[actor] should [action] because [benefit] outweighs [cost] under [conditions].",
+   "placeholders": [
+    {
+     "token": "[actor]",
+     "label": "Actor",
+     "help": "Replace with your own wording for: actor."
+    },
+    {
+     "token": "[action]",
+     "label": "Action",
+     "help": "Replace with your own wording for: action."
+    },
+    {
+     "token": "[benefit]",
+     "label": "Benefit",
+     "help": "Replace with your own wording for: benefit."
+    },
+    {
+     "token": "[cost]",
+     "label": "Cost",
+     "help": "Replace with your own wording for: cost."
+    },
+    {
+     "token": "[conditions]",
+     "label": "Conditions",
+     "help": "Replace with your own wording for: conditions."
+    }
+   ],
+   "guidance": "Use for recommendations. Weigh a real cost, not a straw cost.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:14",
+   "title": "First-person claim",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "evidence"
+   ],
+   "aliases": [],
+   "body": "I argue that [your claim], and I base that position on [evidence type] rather than on [weaker basis].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[evidence type]",
+     "label": "Type of evidence",
+     "help": "Replace with your own wording for: evidence type."
+    },
+    {
+     "token": "[weaker basis]",
+     "label": "Weaker basis",
+     "help": "Replace with your own wording for: weaker basis."
+    }
+   ],
+   "guidance": "Use when a first-person voice fits the assignment and you want to show your basis.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:thesis:15",
+   "title": "Impersonal claim",
+   "section": "thesis",
+   "purposes": [
+    "position",
+    "evidence",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "The evidence supports a narrower conclusion than is usually drawn: [your claim].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    }
+   ],
+   "guidance": "Use to signal a measured claim in an impersonal voice.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:01",
+   "title": "Set the scene",
+   "section": "introduction",
+   "purposes": [
+    "context"
+   ],
+   "aliases": [
+    "conversation framing"
+   ],
+   "body": "Discussion of [topic] often centers on [dominant issue]. A separate question concerns [neglected issue].",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[dominant issue]",
+     "label": "Dominant issue",
+     "help": "Replace with your own wording for: dominant issue."
+    },
+    {
+     "token": "[neglected issue]",
+     "label": "Neglected issue",
+     "help": "Replace with your own wording for: neglected issue."
+    }
+   ],
+   "guidance": "Use to open by naming the usual focus and the question your essay adds.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:02",
+   "title": "Background in two moves",
+   "section": "introduction",
+   "purposes": [
+    "context"
+   ],
+   "aliases": [],
+   "body": "For [period or setting], [background fact] shaped how [topic] developed. That history still affects [present issue].",
+   "placeholders": [
+    {
+     "token": "[period or setting]",
+     "label": "Period or setting",
+     "help": "Replace with your own wording for: period or setting."
+    },
+    {
+     "token": "[background fact]",
+     "label": "Background fact",
+     "help": "Replace with your own wording for: background fact."
+    },
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[present issue]",
+     "label": "Present issue",
+     "help": "Replace with your own wording for: present issue."
+    }
+   ],
+   "guidance": "Use when brief background explains why the present issue looks the way it does.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:03",
+   "title": "Introduce the conversation",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "Scholars and practitioners continue to debate [question]. At stake is [what depends on the answer].",
+   "placeholders": [
+    {
+     "token": "[question]",
+     "label": "Question",
+     "help": "Replace with your own wording for: question."
+    },
+    {
+     "token": "[what depends on the answer]",
+     "label": "What depends on the answer",
+     "help": "Replace with your own wording for: what depends on the answer."
+    }
+   ],
+   "guidance": "Use to present a live debate and its stakes before taking a position.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:04",
+   "title": "Name a problem",
+   "section": "introduction",
+   "purposes": [
+    "context"
+   ],
+   "aliases": [],
+   "body": "A recurring problem in [area] is [problem]. It persists because [reason it persists].",
+   "placeholders": [
+    {
+     "token": "[area]",
+     "label": "Area",
+     "help": "Replace with your own wording for: area."
+    },
+    {
+     "token": "[problem]",
+     "label": "Problem",
+     "help": "Replace with your own wording for: problem."
+    },
+    {
+     "token": "[reason it persists]",
+     "label": "Reason it persists",
+     "help": "Replace with your own wording for: reason it persists."
+    }
+   ],
+   "guidance": "Use when the essay addresses a problem the reader may already recognise.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:05",
+   "title": "Unresolved question",
+   "section": "introduction",
+   "purposes": [
+    "context"
+   ],
+   "aliases": [],
+   "body": "One question remains unresolved in work on [topic]: [question]. This essay takes up that question by examining [material].",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[question]",
+     "label": "Question",
+     "help": "Replace with your own wording for: question."
+    },
+    {
+     "token": "[material]",
+     "label": "Material",
+     "help": "Replace with your own wording for: material."
+    }
+   ],
+   "guidance": "Use to open on a genuine gap, not a gap invented for effect.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:06",
+   "title": "Everyday entry point",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "example"
+   ],
+   "aliases": [],
+   "body": "Consider [concrete situation]. That small case raises a larger question about [topic].",
+   "placeholders": [
+    {
+     "token": "[concrete situation]",
+     "label": "Concrete situation",
+     "help": "Replace with your own wording for: concrete situation."
+    },
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    }
+   ],
+   "guidance": "Use a concrete opening only if the essay returns to what the case illustrates.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:07",
+   "title": "Define the key term",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "In this essay, [term] means [definition]. With that meaning in place, [question] can be addressed directly.",
+   "placeholders": [
+    {
+     "token": "[term]",
+     "label": "Key term",
+     "help": "Replace with your own wording for: term."
+    },
+    {
+     "token": "[definition]",
+     "label": "Definition",
+     "help": "Replace with your own wording for: definition."
+    },
+    {
+     "token": "[question]",
+     "label": "Question",
+     "help": "Replace with your own wording for: question."
+    }
+   ],
+   "guidance": "Use when readers could understand the central term in several ways.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:08",
+   "title": "Present two views fairly",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "summarizing",
+    "synthesis"
+   ],
+   "aliases": [],
+   "body": "[view A holders] emphasise [point A]. [view B holders] emphasise [point B]. Both notice something real, and they differ over [point of difference].",
+   "placeholders": [
+    {
+     "token": "[view A holders]",
+     "label": "Holders of view A",
+     "help": "Replace with your own wording for: view A holders."
+    },
+    {
+     "token": "[point A]",
+     "label": "Point A",
+     "help": "Replace with your own wording for: point A."
+    },
+    {
+     "token": "[view B holders]",
+     "label": "Holders of view B",
+     "help": "Replace with your own wording for: view B holders."
+    },
+    {
+     "token": "[point B]",
+     "label": "Point B",
+     "help": "Replace with your own wording for: point B."
+    },
+    {
+     "token": "[point of difference]",
+     "label": "Point of difference",
+     "help": "Replace with your own wording for: point of difference."
+    }
+   ],
+   "guidance": "Use to set up a debate without caricaturing either side.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:09",
+   "title": "Start from a source",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "summarizing",
+    "quotation"
+   ],
+   "aliases": [],
+   "body": "Writing about [topic], [source] observes that [paraphrase of observation] [citation]. That observation opens a question this essay pursues: [question].",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[source]",
+     "label": "Source",
+     "help": "Replace with your own wording for: source."
+    },
+    {
+     "token": "[paraphrase of observation]",
+     "label": "Paraphrase of the observation",
+     "help": "Replace with your own wording for: paraphrase of observation."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[question]",
+     "label": "Question",
+     "help": "Replace with your own wording for: question."
+    }
+   ],
+   "guidance": "Use when one source frames the essay. Paraphrase accurately and cite it.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:10",
+   "title": "Tension opening",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "disagreement"
+   ],
+   "aliases": [],
+   "body": "[expectation] would suggest [expected result]. In practice, [contrasting result] is common. Explaining that tension is the work of this essay.",
+   "placeholders": [
+    {
+     "token": "[expectation]",
+     "label": "Expectation",
+     "help": "Replace with your own wording for: expectation."
+    },
+    {
+     "token": "[expected result]",
+     "label": "Expected result",
+     "help": "Replace with your own wording for: expected result."
+    },
+    {
+     "token": "[contrasting result]",
+     "label": "Contrasting result",
+     "help": "Replace with your own wording for: contrasting result."
+    }
+   ],
+   "guidance": "Use when the essay explains a gap between expectation and practice.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:11",
+   "title": "Relevance now",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "[topic] matters now because [recent change or condition] has altered [what it affects].",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[recent change or condition]",
+     "label": "Recent change or condition",
+     "help": "Replace with your own wording for: recent change or condition."
+    },
+    {
+     "token": "[what it affects]",
+     "label": "What it affects",
+     "help": "Replace with your own wording for: what it affects."
+    }
+   ],
+   "guidance": "Use when timing is part of the relevance. Name the change, do not just call the topic timely.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:12",
+   "title": "Narrow from broad to specific",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "Broad claims about [broad topic] tend to hide differences between [case one] and [case two]. This essay focuses on [your case].",
+   "placeholders": [
+    {
+     "token": "[broad topic]",
+     "label": "Broad topic",
+     "help": "Replace with your own wording for: broad topic."
+    },
+    {
+     "token": "[case one]",
+     "label": "First case",
+     "help": "Replace with your own wording for: case one."
+    },
+    {
+     "token": "[case two]",
+     "label": "Second case",
+     "help": "Replace with your own wording for: case two."
+    },
+    {
+     "token": "[your case]",
+     "label": "Your case",
+     "help": "Replace with your own wording for: your case."
+    }
+   ],
+   "guidance": "Use to justify a narrow focus instead of apologising for it.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:13",
+   "title": "Question sequence",
+   "section": "introduction",
+   "purposes": [
+    "context"
+   ],
+   "aliases": [],
+   "body": "Why does [phenomenon] happen in [setting one] but not in [setting two]? Asking that question leads to [your line of inquiry].",
+   "placeholders": [
+    {
+     "token": "[phenomenon]",
+     "label": "Phenomenon",
+     "help": "Replace with your own wording for: phenomenon."
+    },
+    {
+     "token": "[setting one]",
+     "label": "First setting",
+     "help": "Replace with your own wording for: setting one."
+    },
+    {
+     "token": "[setting two]",
+     "label": "Second setting",
+     "help": "Replace with your own wording for: setting two."
+    },
+    {
+     "token": "[your line of inquiry]",
+     "label": "Your line of inquiry",
+     "help": "Replace with your own wording for: your line of inquiry."
+    }
+   ],
+   "guidance": "Use comparative questions to generate the essay's inquiry.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:14",
+   "title": "Stakeholder opening",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "For [group], [topic] is not abstract: it affects [concrete effect]. That effect is the starting point here.",
+   "placeholders": [
+    {
+     "token": "[group]",
+     "label": "Group",
+     "help": "Replace with your own wording for: group."
+    },
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[concrete effect]",
+     "label": "Concrete effect",
+     "help": "Replace with your own wording for: concrete effect."
+    }
+   ],
+   "guidance": "Use when a named group's experience grounds the topic.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:15",
+   "title": "Method opening",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "synthesis"
+   ],
+   "aliases": [],
+   "body": "This essay approaches [topic] by comparing [material A] with [material B]. The comparison makes visible [what it reveals].",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[material A]",
+     "label": "Material A",
+     "help": "Replace with your own wording for: material A."
+    },
+    {
+     "token": "[material B]",
+     "label": "Material B",
+     "help": "Replace with your own wording for: material B."
+    },
+    {
+     "token": "[what it reveals]",
+     "label": "What it reveals",
+     "help": "Replace with your own wording for: what it reveals."
+    }
+   ],
+   "guidance": "Use when your method is comparison and you can say what it reveals.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:16",
+   "title": "Concession opening",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "It is true that [valid point from another view]. That point, however, leaves [remaining issue] unexplained.",
+   "placeholders": [
+    {
+     "token": "[valid point from another view]",
+     "label": "Valid point from another view",
+     "help": "Replace with your own wording for: valid point from another view."
+    },
+    {
+     "token": "[remaining issue]",
+     "label": "Remaining issue",
+     "help": "Replace with your own wording for: remaining issue."
+    }
+   ],
+   "guidance": "Use to acknowledge a strong point before showing what it does not settle.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:17",
+   "title": "Historical turn",
+   "section": "introduction",
+   "purposes": [
+    "context"
+   ],
+   "aliases": [],
+   "body": "Until [turning point], [topic] was generally handled by [old approach]. Since then, [new condition] has changed the terms of the discussion.",
+   "placeholders": [
+    {
+     "token": "[turning point]",
+     "label": "Turning point",
+     "help": "Replace with your own wording for: turning point."
+    },
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[old approach]",
+     "label": "Old approach",
+     "help": "Replace with your own wording for: old approach."
+    },
+    {
+     "token": "[new condition]",
+     "label": "New condition",
+     "help": "Replace with your own wording for: new condition."
+    }
+   ],
+   "guidance": "Use when a turning point reorganised the discussion.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:18",
+   "title": "Scale opening",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "At the level of [small unit], [topic] looks like [appearance]. At the level of [larger unit], a different pattern appears: [pattern].",
+   "placeholders": [
+    {
+     "token": "[small unit]",
+     "label": "Small unit",
+     "help": "Replace with your own wording for: small unit."
+    },
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[appearance]",
+     "label": "Appearance",
+     "help": "Replace with your own wording for: appearance."
+    },
+    {
+     "token": "[larger unit]",
+     "label": "Larger unit",
+     "help": "Replace with your own wording for: larger unit."
+    },
+    {
+     "token": "[pattern]",
+     "label": "Pattern",
+     "help": "Replace with your own wording for: pattern."
+    }
+   ],
+   "guidance": "Use when the level of analysis changes what the reader sees.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:19",
+   "title": "Gap in evidence",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "evidence"
+   ],
+   "aliases": [],
+   "body": "Much of the writing on [topic] relies on [common evidence type]. Less attention has gone to [overlooked evidence type], which this essay examines.",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[common evidence type]",
+     "label": "Common evidence type",
+     "help": "Replace with your own wording for: common evidence type."
+    },
+    {
+     "token": "[overlooked evidence type]",
+     "label": "Overlooked evidence type",
+     "help": "Replace with your own wording for: overlooked evidence type."
+    }
+   ],
+   "guidance": "Use when your contribution is a different kind of evidence.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:introduction:20",
+   "title": "Road to the thesis",
+   "section": "introduction",
+   "purposes": [
+    "context",
+    "position",
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "These opening questions point to one claim: [your claim]. The sections that follow test that claim against [material].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[material]",
+     "label": "Material",
+     "help": "Replace with your own wording for: material."
+    }
+   ],
+   "guidance": "Use as a bridge from introduction to thesis in longer pieces.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:01",
+   "title": "Paragraph claim, direct",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "The first reason to accept [thesis] is that [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[thesis]",
+     "label": "Thesis",
+     "help": "Replace with your own wording for: thesis."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use to open a body paragraph with its own claim, tied visibly to the thesis.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:02",
+   "title": "Paragraph claim from evidence",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "evidence"
+   ],
+   "aliases": [],
+   "body": "The evidence from [source or case] points to [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[source or case]",
+     "label": "Source or case",
+     "help": "Replace with your own wording for: source or case."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use when one source or case carries the paragraph.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:03",
+   "title": "Extend the previous point",
+   "section": "topic-sentences",
+   "purposes": [
+    "connecting",
+    "position"
+   ],
+   "aliases": [],
+   "body": "That pattern extends beyond [previous case]: in [new case], [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[previous case]",
+     "label": "Previous case",
+     "help": "Replace with your own wording for: previous case."
+    },
+    {
+     "token": "[new case]",
+     "label": "New case",
+     "help": "Replace with your own wording for: new case."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use to widen a point without starting the argument over.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:04",
+   "title": "Turn to a second factor",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "evidence"
+   ],
+   "aliases": [],
+   "body": "A second factor behind [phenomenon] is [factor], which works by [mechanism].",
+   "placeholders": [
+    {
+     "token": "[phenomenon]",
+     "label": "Phenomenon",
+     "help": "Replace with your own wording for: phenomenon."
+    },
+    {
+     "token": "[factor]",
+     "label": "Factor",
+     "help": "Replace with your own wording for: factor."
+    },
+    {
+     "token": "[mechanism]",
+     "label": "Mechanism",
+     "help": "Replace with your own wording for: mechanism."
+    }
+   ],
+   "guidance": "Use when the paragraph adds a distinct factor, not a repeat of the first.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:05",
+   "title": "Contrast paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "synthesis"
+   ],
+   "aliases": [],
+   "body": "Where [case A] shows [pattern A], [case B] shows [pattern B].",
+   "placeholders": [
+    {
+     "token": "[case A]",
+     "label": "Case A",
+     "help": "Replace with your own wording for: case A."
+    },
+    {
+     "token": "[pattern A]",
+     "label": "Pattern in case A",
+     "help": "Replace with your own wording for: pattern A."
+    },
+    {
+     "token": "[case B]",
+     "label": "Case B",
+     "help": "Replace with your own wording for: case B."
+    },
+    {
+     "token": "[pattern B]",
+     "label": "Pattern in case B",
+     "help": "Replace with your own wording for: pattern B."
+    }
+   ],
+   "guidance": "Use to open a comparison paragraph. Keep the contrast specific.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:06",
+   "title": "Concession paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "concession",
+    "objections"
+   ],
+   "aliases": [],
+   "body": "Admittedly, [objection] has force in [limited case].",
+   "placeholders": [
+    {
+     "token": "[objection]",
+     "label": "Objection",
+     "help": "Replace with your own wording for: objection."
+    },
+    {
+     "token": "[limited case]",
+     "label": "Limited case",
+     "help": "Replace with your own wording for: limited case."
+    }
+   ],
+   "guidance": "Use to give an objection its strongest fair hearing before responding.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:07",
+   "title": "Definition at work",
+   "section": "topic-sentences",
+   "purposes": [
+    "interpretation",
+    "position"
+   ],
+   "aliases": [],
+   "body": "Applied to [case], the definition of [term] shows that [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[case]",
+     "label": "Case",
+     "help": "Replace with your own wording for: case."
+    },
+    {
+     "token": "[term]",
+     "label": "Key term",
+     "help": "Replace with your own wording for: term."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use when applying a definition to a case does argumentative work.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:08",
+   "title": "Cause paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "evidence"
+   ],
+   "aliases": [],
+   "body": "One reason [outcome] occurs is that [cause] changes [what it changes].",
+   "placeholders": [
+    {
+     "token": "[outcome]",
+     "label": "Outcome",
+     "help": "Replace with your own wording for: outcome."
+    },
+    {
+     "token": "[cause]",
+     "label": "Cause",
+     "help": "Replace with your own wording for: cause."
+    },
+    {
+     "token": "[what it changes]",
+     "label": "What it changes",
+     "help": "Replace with your own wording for: what it changes."
+    }
+   ],
+   "guidance": "Use for one cause among possibly several. Avoid claiming it is the only cause.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:09",
+   "title": "Example paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "evidence",
+    "example"
+   ],
+   "aliases": [],
+   "body": "A clear instance of [thesis idea] appears in [example], where [detail].",
+   "placeholders": [
+    {
+     "token": "[thesis idea]",
+     "label": "Idea from the thesis",
+     "help": "Replace with your own wording for: thesis idea."
+    },
+    {
+     "token": "[example]",
+     "label": "Example",
+     "help": "Replace with your own wording for: example."
+    },
+    {
+     "token": "[detail]",
+     "label": "Relevant detail",
+     "help": "Replace with your own wording for: detail."
+    }
+   ],
+   "guidance": "Use when an example will illustrate, not replace, the argument.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:10",
+   "title": "Question paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Why, then, does [puzzle] persist? The answer lies in [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[puzzle]",
+     "label": "Puzzle",
+     "help": "Replace with your own wording for: puzzle."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use sparingly, when a real puzzle organises the paragraph.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:11",
+   "title": "Limitation paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "limitations",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "This account has a limit: it explains [what it explains] better than [what it explains less well].",
+   "placeholders": [
+    {
+     "token": "[what it explains]",
+     "label": "What it explains",
+     "help": "Replace with your own wording for: what it explains."
+    },
+    {
+     "token": "[what it explains less well]",
+     "label": "What it explains less well",
+     "help": "Replace with your own wording for: what it explains less well."
+    }
+   ],
+   "guidance": "Use to mark the boundary of your explanation honestly.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:12",
+   "title": "Synthesis paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "synthesis",
+    "position"
+   ],
+   "aliases": [],
+   "body": "Taken together, [source A] and [source B] suggest [paragraph claim], though neither states it alone.",
+   "placeholders": [
+    {
+     "token": "[source A]",
+     "label": "Source A",
+     "help": "Replace with your own wording for: source A."
+    },
+    {
+     "token": "[source B]",
+     "label": "Source B",
+     "help": "Replace with your own wording for: source B."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use when the claim emerges from combining sources.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:13",
+   "title": "Significance paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "significance",
+    "position"
+   ],
+   "aliases": [],
+   "body": "The importance of [finding] becomes clearer when we consider [consequence].",
+   "placeholders": [
+    {
+     "token": "[finding]",
+     "label": "Finding",
+     "help": "Replace with your own wording for: finding."
+    },
+    {
+     "token": "[consequence]",
+     "label": "Consequence",
+     "help": "Replace with your own wording for: consequence."
+    }
+   ],
+   "guidance": "Use when the paragraph explains why an earlier point matters.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:14",
+   "title": "Mechanism paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "evidence",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "The link between [factor] and [outcome] runs through [mechanism].",
+   "placeholders": [
+    {
+     "token": "[factor]",
+     "label": "Factor",
+     "help": "Replace with your own wording for: factor."
+    },
+    {
+     "token": "[outcome]",
+     "label": "Outcome",
+     "help": "Replace with your own wording for: outcome."
+    },
+    {
+     "token": "[mechanism]",
+     "label": "Mechanism",
+     "help": "Replace with your own wording for: mechanism."
+    }
+   ],
+   "guidance": "Use when the paragraph explains how, not just that, something happens.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:15",
+   "title": "First-person paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "I read [source or case] differently: to me, its central point is [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[source or case]",
+     "label": "Source or case",
+     "help": "Replace with your own wording for: source or case."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use in first-person essays to mark an interpretive move as yours.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:16",
+   "title": "Impersonal paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "A closer look at [material] shows [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[material]",
+     "label": "Material",
+     "help": "Replace with your own wording for: material."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use in impersonal essays to signal close attention to material.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:17",
+   "title": "Chronology paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "position",
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "By [later point], [earlier development] had begun to produce [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[later point]",
+     "label": "Later point",
+     "help": "Replace with your own wording for: later point."
+    },
+    {
+     "token": "[earlier development]",
+     "label": "Earlier development",
+     "help": "Replace with your own wording for: earlier development."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use when timing and sequence carry the paragraph's point.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:18",
+   "title": "Agreement paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "agreement",
+    "position"
+   ],
+   "aliases": [],
+   "body": "[source] is right that [point], and the same reasoning extends to [extension].",
+   "placeholders": [
+    {
+     "token": "[source]",
+     "label": "Source",
+     "help": "Replace with your own wording for: source."
+    },
+    {
+     "token": "[point]",
+     "label": "Point",
+     "help": "Replace with your own wording for: point."
+    },
+    {
+     "token": "[extension]",
+     "label": "Extension",
+     "help": "Replace with your own wording for: extension."
+    }
+   ],
+   "guidance": "Use to build on a source rather than only summarising it.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:19",
+   "title": "Disagreement paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "disagreement",
+    "position"
+   ],
+   "aliases": [],
+   "body": "This is where I part from [source]: [their point] overlooks [overlooked factor].",
+   "placeholders": [
+    {
+     "token": "[source]",
+     "label": "Source",
+     "help": "Replace with your own wording for: source."
+    },
+    {
+     "token": "[their point]",
+     "label": "Their point",
+     "help": "Replace with your own wording for: their point."
+    },
+    {
+     "token": "[overlooked factor]",
+     "label": "Overlooked factor",
+     "help": "Replace with your own wording for: overlooked factor."
+    }
+   ],
+   "guidance": "Use to mark a respectful, specific disagreement.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:topic-sentences:20",
+   "title": "Bridge paragraph opener",
+   "section": "topic-sentences",
+   "purposes": [
+    "connecting",
+    "position"
+   ],
+   "aliases": [],
+   "body": "If [previous claim] is correct, then [next claim] deserves attention as well.",
+   "placeholders": [
+    {
+     "token": "[previous claim]",
+     "label": "Previous claim",
+     "help": "Replace with your own wording for: previous claim."
+    },
+    {
+     "token": "[next claim]",
+     "label": "Next claim",
+     "help": "Replace with your own wording for: next claim."
+    }
+   ],
+   "guidance": "Use to show the logical bridge between paragraphs.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:01",
+   "title": "Claim, evidence, explanation",
+   "section": "frameworks",
+   "purposes": [
+    "evidence",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "Start with [paragraph claim]. Present [evidence] [citation]. Then explain the connection: this supports the claim because [reasoning]. Close by linking back to [thesis].",
+   "placeholders": [
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    },
+    {
+     "token": "[evidence]",
+     "label": "Evidence",
+     "help": "Replace with your own wording for: evidence."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    },
+    {
+     "token": "[thesis]",
+     "label": "Thesis",
+     "help": "Replace with your own wording for: thesis."
+    }
+   ],
+   "guidance": "A full paragraph scaffold. Write the explanation yourself; evidence does not speak for itself.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:02",
+   "title": "Quote, unpack, connect",
+   "section": "frameworks",
+   "purposes": [
+    "quotation",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "Introduce [source] and the point of the quotation: [quotation] [citation]. Unpack the key phrase [key phrase], which here means [your reading]. Connect that reading to [paragraph claim].",
+   "placeholders": [
+    {
+     "token": "[source]",
+     "label": "Source",
+     "help": "Replace with your own wording for: source."
+    },
+    {
+     "token": "[quotation]",
+     "label": "Quotation",
+     "help": "Replace with your own wording for: quotation."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[key phrase]",
+     "label": "Key phrase",
+     "help": "Replace with your own wording for: key phrase."
+    },
+    {
+     "token": "[your reading]",
+     "label": "Your reading",
+     "help": "Replace with your own wording for: your reading."
+    },
+    {
+     "token": "[paragraph claim]",
+     "label": "Paragraph claim",
+     "help": "Replace with your own wording for: paragraph claim."
+    }
+   ],
+   "guidance": "Use for a short, load-bearing quotation. Do not quote at length and move on.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:03",
+   "title": "Paraphrase and analyse",
+   "section": "frameworks",
+   "purposes": [
+    "summarizing",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "Paraphrase [source]'s point in your own words: [paraphrase] [citation]. Analyse what the point assumes: [assumption]. Show whether that assumption holds in [your case].",
+   "placeholders": [
+    {
+     "token": "[source]",
+     "label": "Source",
+     "help": "Replace with your own wording for: source."
+    },
+    {
+     "token": "[paraphrase]",
+     "label": "Paraphrase",
+     "help": "Replace with your own wording for: paraphrase."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[assumption]",
+     "label": "Assumption",
+     "help": "Replace with your own wording for: assumption."
+    },
+    {
+     "token": "[your case]",
+     "label": "Your case",
+     "help": "Replace with your own wording for: your case."
+    }
+   ],
+   "guidance": "Use when analysis of an assumption is the paragraph's work.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:04",
+   "title": "Compare two sources",
+   "section": "frameworks",
+   "purposes": [
+    "synthesis",
+    "summarizing"
+   ],
+   "aliases": [],
+   "body": "Set out [source A]'s position on [issue] [citation]. Set out [source B]'s position [citation]. Name the exact difference: [difference]. Judge which handles [criterion] better, and why: [reasoning].",
+   "placeholders": [
+    {
+     "token": "[source A]",
+     "label": "Source A",
+     "help": "Replace with your own wording for: source A."
+    },
+    {
+     "token": "[issue]",
+     "label": "Issue",
+     "help": "Replace with your own wording for: issue."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[source B]",
+     "label": "Source B",
+     "help": "Replace with your own wording for: source B."
+    },
+    {
+     "token": "[difference]",
+     "label": "Difference",
+     "help": "Replace with your own wording for: difference."
+    },
+    {
+     "token": "[criterion]",
+     "label": "Criterion",
+     "help": "Replace with your own wording for: criterion."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    }
+   ],
+   "guidance": "Use when sources genuinely differ. End with a judgement, not a summary of both.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:05",
+   "title": "Concede and respond",
+   "section": "frameworks",
+   "purposes": [
+    "objections",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "State the objection fairly: [objection]. Concede what is true in it: [valid part]. Respond with the part it misses: [your response]. Restate your claim at its proper scope: [qualified claim].",
+   "placeholders": [
+    {
+     "token": "[objection]",
+     "label": "Objection",
+     "help": "Replace with your own wording for: objection."
+    },
+    {
+     "token": "[valid part]",
+     "label": "Valid part",
+     "help": "Replace with your own wording for: valid part."
+    },
+    {
+     "token": "[your response]",
+     "label": "Your response",
+     "help": "Replace with your own wording for: your response."
+    },
+    {
+     "token": "[qualified claim]",
+     "label": "Qualified claim",
+     "help": "Replace with your own wording for: qualified claim."
+    }
+   ],
+   "guidance": "Use for the strongest objection you face, not the weakest available.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:06",
+   "title": "Example and generalise",
+   "section": "frameworks",
+   "purposes": [
+    "evidence",
+    "example"
+   ],
+   "aliases": [],
+   "body": "Give the example: [example]. Point to the feature that matters: [relevant feature]. Generalise carefully: cases sharing that feature tend to [pattern], within [scope].",
+   "placeholders": [
+    {
+     "token": "[example]",
+     "label": "Example",
+     "help": "Replace with your own wording for: example."
+    },
+    {
+     "token": "[relevant feature]",
+     "label": "Relevant feature",
+     "help": "Replace with your own wording for: relevant feature."
+    },
+    {
+     "token": "[pattern]",
+     "label": "Pattern",
+     "help": "Replace with your own wording for: pattern."
+    },
+    {
+     "token": "[scope]",
+     "label": "Scope",
+     "help": "Replace with your own wording for: scope."
+    }
+   ],
+   "guidance": "Use when one example supports a limited general pattern.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:07",
+   "title": "Cause chain",
+   "section": "frameworks",
+   "purposes": [
+    "evidence",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "Begin with [starting condition]. Show the step it produces: [step one]. Show the next step: [step two]. End at [outcome], and note where the chain could break: [possible break].",
+   "placeholders": [
+    {
+     "token": "[starting condition]",
+     "label": "Starting condition",
+     "help": "Replace with your own wording for: starting condition."
+    },
+    {
+     "token": "[step one]",
+     "label": "First step",
+     "help": "Replace with your own wording for: step one."
+    },
+    {
+     "token": "[step two]",
+     "label": "Second step",
+     "help": "Replace with your own wording for: step two."
+    },
+    {
+     "token": "[outcome]",
+     "label": "Outcome",
+     "help": "Replace with your own wording for: outcome."
+    },
+    {
+     "token": "[possible break]",
+     "label": "Possible break in the chain",
+     "help": "Replace with your own wording for: possible break."
+    }
+   ],
+   "guidance": "Use for causal explanation. Mark uncertain links as uncertain.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:08",
+   "title": "Definition, test, verdict",
+   "section": "frameworks",
+   "purposes": [
+    "interpretation",
+    "position"
+   ],
+   "aliases": [],
+   "body": "State the definition: [term] means [definition]. Test [case] against each part of it: [test]. Give the verdict the test supports: [verdict].",
+   "placeholders": [
+    {
+     "token": "[term]",
+     "label": "Key term",
+     "help": "Replace with your own wording for: term."
+    },
+    {
+     "token": "[definition]",
+     "label": "Definition",
+     "help": "Replace with your own wording for: definition."
+    },
+    {
+     "token": "[case]",
+     "label": "Case",
+     "help": "Replace with your own wording for: case."
+    },
+    {
+     "token": "[test]",
+     "label": "Test against the definition",
+     "help": "Replace with your own wording for: test."
+    },
+    {
+     "token": "[verdict]",
+     "label": "Verdict",
+     "help": "Replace with your own wording for: verdict."
+    }
+   ],
+   "guidance": "Use when classification is disputed.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:09",
+   "title": "Problem, options, choice",
+   "section": "frameworks",
+   "purposes": [
+    "position",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "Describe the problem: [problem]. Lay out the realistic options: [options]. Compare them on [criteria]. Recommend [choice] for [reasoning], while noting [trade-off].",
+   "placeholders": [
+    {
+     "token": "[problem]",
+     "label": "Problem",
+     "help": "Replace with your own wording for: problem."
+    },
+    {
+     "token": "[options]",
+     "label": "Options",
+     "help": "Replace with your own wording for: options."
+    },
+    {
+     "token": "[criteria]",
+     "label": "Criteria",
+     "help": "Replace with your own wording for: criteria."
+    },
+    {
+     "token": "[choice]",
+     "label": "Recommended choice",
+     "help": "Replace with your own wording for: choice."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    },
+    {
+     "token": "[trade-off]",
+     "label": "Trade-off",
+     "help": "Replace with your own wording for: trade-off."
+    }
+   ],
+   "guidance": "Use for practical or policy paragraphs.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:10",
+   "title": "Data, pattern, limit",
+   "section": "frameworks",
+   "purposes": [
+    "evidence",
+    "limitations"
+   ],
+   "aliases": [],
+   "body": "Report the figures or findings: [evidence] [citation]. Describe the pattern they form: [pattern]. State what they do not show: [limitation]. Draw only the conclusion the pattern supports: [conclusion].",
+   "placeholders": [
+    {
+     "token": "[evidence]",
+     "label": "Evidence",
+     "help": "Replace with your own wording for: evidence."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[pattern]",
+     "label": "Pattern",
+     "help": "Replace with your own wording for: pattern."
+    },
+    {
+     "token": "[limitation]",
+     "label": "Limitation",
+     "help": "Replace with your own wording for: limitation."
+    },
+    {
+     "token": "[conclusion]",
+     "label": "Conclusion",
+     "help": "Replace with your own wording for: conclusion."
+    }
+   ],
+   "guidance": "Use for quantitative or study-based evidence.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:11",
+   "title": "Agreement and extension",
+   "section": "frameworks",
+   "purposes": [
+    "agreement",
+    "synthesis"
+   ],
+   "aliases": [],
+   "body": "Agree with [source] on [point] [citation]. Add the extension the source does not make: [extension]. Support the extension with [evidence]. Show how it changes the original point: [effect].",
+   "placeholders": [
+    {
+     "token": "[source]",
+     "label": "Source",
+     "help": "Replace with your own wording for: source."
+    },
+    {
+     "token": "[point]",
+     "label": "Point",
+     "help": "Replace with your own wording for: point."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[extension]",
+     "label": "Extension",
+     "help": "Replace with your own wording for: extension."
+    },
+    {
+     "token": "[evidence]",
+     "label": "Evidence",
+     "help": "Replace with your own wording for: evidence."
+    },
+    {
+     "token": "[effect]",
+     "label": "Effect",
+     "help": "Replace with your own wording for: effect."
+    }
+   ],
+   "guidance": "Use to contribute something beyond the sources you cite.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:12",
+   "title": "Disagreement with evidence",
+   "section": "frameworks",
+   "purposes": [
+    "disagreement",
+    "evidence"
+   ],
+   "aliases": [],
+   "body": "State [source]'s claim: [their claim] [citation]. Present the evidence that sits uneasily with it: [evidence]. Explain the mismatch: [reasoning]. Offer the better-supported alternative: [your claim].",
+   "placeholders": [
+    {
+     "token": "[source]",
+     "label": "Source",
+     "help": "Replace with your own wording for: source."
+    },
+    {
+     "token": "[their claim]",
+     "label": "Their claim",
+     "help": "Replace with your own wording for: their claim."
+    },
+    {
+     "token": "[citation]",
+     "label": "Citation",
+     "help": "Replace with your own wording for: citation."
+    },
+    {
+     "token": "[evidence]",
+     "label": "Evidence",
+     "help": "Replace with your own wording for: evidence."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    }
+   ],
+   "guidance": "Use when evidence, not preference, drives the disagreement.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:13",
+   "title": "Narrative then analysis",
+   "section": "frameworks",
+   "purposes": [
+    "evidence",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "recount the relevant events briefly: [events]. Slow down on the decisive moment: [moment]. Analyse why it mattered: [reasoning]. Link the analysis to [thesis].",
+   "placeholders": [
+    {
+     "token": "[events]",
+     "label": "Events, briefly",
+     "help": "Replace with your own wording for: events."
+    },
+    {
+     "token": "[moment]",
+     "label": "Decisive moment",
+     "help": "Replace with your own wording for: moment."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    },
+    {
+     "token": "[thesis]",
+     "label": "Thesis",
+     "help": "Replace with your own wording for: thesis."
+    }
+   ],
+   "guidance": "Use for historical or case-based paragraphs. Keep the recount short.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:14",
+   "title": "Question, evidence, answer",
+   "section": "frameworks",
+   "purposes": [
+    "evidence",
+    "position"
+   ],
+   "aliases": [],
+   "body": "Pose the paragraph's question: [question]. Review the relevant evidence: [evidence]. Answer the question at the strength the evidence allows: [answer]. Flag what would change the answer: [new evidence].",
+   "placeholders": [
+    {
+     "token": "[question]",
+     "label": "Question",
+     "help": "Replace with your own wording for: question."
+    },
+    {
+     "token": "[evidence]",
+     "label": "Evidence",
+     "help": "Replace with your own wording for: evidence."
+    },
+    {
+     "token": "[answer]",
+     "label": "Answer",
+     "help": "Replace with your own wording for: answer."
+    },
+    {
+     "token": "[new evidence]",
+     "label": "Evidence that would change the answer",
+     "help": "Replace with your own wording for: new evidence."
+    }
+   ],
+   "guidance": "Use when the paragraph resolves one sub-question.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:frameworks:15",
+   "title": "Link forward",
+   "section": "frameworks",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Summarise the point just established in one clause: [established point]. Show the question it raises: [next question]. State the next paragraph's claim: [next claim].",
+   "placeholders": [
+    {
+     "token": "[established point]",
+     "label": "Point just established",
+     "help": "Replace with your own wording for: established point."
+    },
+    {
+     "token": "[next question]",
+     "label": "Next question",
+     "help": "Replace with your own wording for: next question."
+    },
+    {
+     "token": "[next claim]",
+     "label": "Next claim",
+     "help": "Replace with your own wording for: next claim."
+    }
+   ],
+   "guidance": "Use as a two or three sentence bridge, not a whole paragraph.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:01",
+   "title": "Restate with new weight",
+   "section": "conclusions",
+   "purposes": [
+    "position",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "This essay has argued that [your claim]. After examining [material], that claim now carries a specific meaning: [refined meaning].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[material]",
+     "label": "Material",
+     "help": "Replace with your own wording for: material."
+    },
+    {
+     "token": "[refined meaning]",
+     "label": "Refined meaning",
+     "help": "Replace with your own wording for: refined meaning."
+    }
+   ],
+   "guidance": "Use to restate the thesis as refined by the essay, not repeated word for word.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:02",
+   "title": "Connect the findings",
+   "section": "conclusions",
+   "purposes": [
+    "synthesis",
+    "significance"
+   ],
+   "aliases": [],
+   "body": "Taken together, the points about [part one] and [part two] show [combined conclusion].",
+   "placeholders": [
+    {
+     "token": "[part one]",
+     "label": "Part one",
+     "help": "Replace with your own wording for: part one."
+    },
+    {
+     "token": "[part two]",
+     "label": "Part two",
+     "help": "Replace with your own wording for: part two."
+    },
+    {
+     "token": "[combined conclusion]",
+     "label": "Combined conclusion",
+     "help": "Replace with your own wording for: combined conclusion."
+    }
+   ],
+   "guidance": "Use when the conclusion genuinely combines separate strands.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:03",
+   "title": "So what, plainly",
+   "section": "conclusions",
+   "purposes": [
+    "significance"
+   ],
+   "aliases": [],
+   "body": "Why does this matter? Because [consequence] follows for [audience] if [your claim] is right.",
+   "placeholders": [
+    {
+     "token": "[consequence]",
+     "label": "Consequence",
+     "help": "Replace with your own wording for: consequence."
+    },
+    {
+     "token": "[audience]",
+     "label": "Audience",
+     "help": "Replace with your own wording for: audience."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    }
+   ],
+   "guidance": "Use to answer the significance question directly and concretely.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:04",
+   "title": "Implication",
+   "section": "conclusions",
+   "purposes": [
+    "significance",
+    "position"
+   ],
+   "aliases": [],
+   "body": "If [your claim] holds, then [actor] should reconsider [practice or assumption].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[actor]",
+     "label": "Actor",
+     "help": "Replace with your own wording for: actor."
+    },
+    {
+     "token": "[practice or assumption]",
+     "label": "Practice or assumption",
+     "help": "Replace with your own wording for: practice or assumption."
+    }
+   ],
+   "guidance": "Use for a practical implication that follows from the argument.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:05",
+   "title": "Limitation and next step",
+   "section": "conclusions",
+   "purposes": [
+    "limitations"
+   ],
+   "aliases": [],
+   "body": "This argument is limited by [limitation]. A useful next step would be to examine [next material or question].",
+   "placeholders": [
+    {
+     "token": "[limitation]",
+     "label": "Limitation",
+     "help": "Replace with your own wording for: limitation."
+    },
+    {
+     "token": "[next material or question]",
+     "label": "Next material or question",
+     "help": "Replace with your own wording for: next material or question."
+    }
+   ],
+   "guidance": "Use when naming a real limit and a concrete next inquiry.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:06",
+   "title": "Return to the opening",
+   "section": "conclusions",
+   "purposes": [
+    "significance",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "The [opening case or question] looks different now: [new understanding].",
+   "placeholders": [
+    {
+     "token": "[opening case or question]",
+     "label": "Opening case or question",
+     "help": "Replace with your own wording for: opening case or question."
+    },
+    {
+     "token": "[new understanding]",
+     "label": "New understanding",
+     "help": "Replace with your own wording for: new understanding."
+    }
+   ],
+   "guidance": "Use when the essay can productively revisit its opening.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:07",
+   "title": "Qualified close",
+   "section": "conclusions",
+   "purposes": [
+    "concession",
+    "limitations"
+   ],
+   "aliases": [],
+   "body": "Within [scope], the conclusion stands: [your claim]. Outside that scope, [what remains open].",
+   "placeholders": [
+    {
+     "token": "[scope]",
+     "label": "Scope",
+     "help": "Replace with your own wording for: scope."
+    },
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[what remains open]",
+     "label": "What remains open",
+     "help": "Replace with your own wording for: what remains open."
+    }
+   ],
+   "guidance": "Use to close at the scope your evidence supports.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:08",
+   "title": "Wider context",
+   "section": "conclusions",
+   "purposes": [
+    "significance",
+    "concession"
+   ],
+   "aliases": [],
+   "body": "Beyond [your case], the same reasoning may apply to [wider context], though that extension needs its own evidence.",
+   "placeholders": [
+    {
+     "token": "[your case]",
+     "label": "Your case",
+     "help": "Replace with your own wording for: your case."
+    },
+    {
+     "token": "[wider context]",
+     "label": "Wider context",
+     "help": "Replace with your own wording for: wider context."
+    }
+   ],
+   "guidance": "Use for a careful wider claim. Mark it as an extension, not a finding.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:09",
+   "title": "Answer the question",
+   "section": "conclusions",
+   "purposes": [
+    "position"
+   ],
+   "aliases": [],
+   "body": "The question posed at the start was [question]. The answer supported here is [answer], for [main reason].",
+   "placeholders": [
+    {
+     "token": "[question]",
+     "label": "Question",
+     "help": "Replace with your own wording for: question."
+    },
+    {
+     "token": "[answer]",
+     "label": "Answer",
+     "help": "Replace with your own wording for: answer."
+    },
+    {
+     "token": "[main reason]",
+     "label": "Main reason",
+     "help": "Replace with your own wording for: main reason."
+    }
+   ],
+   "guidance": "Use for question-driven essays.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:10",
+   "title": "First-person close",
+   "section": "conclusions",
+   "purposes": [
+    "position",
+    "interpretation"
+   ],
+   "aliases": [],
+   "body": "I began by [starting assumption]. The material examined here has led me to [revised position].",
+   "placeholders": [
+    {
+     "token": "[starting assumption]",
+     "label": "Starting assumption",
+     "help": "Replace with your own wording for: starting assumption."
+    },
+    {
+     "token": "[revised position]",
+     "label": "Revised position",
+     "help": "Replace with your own wording for: revised position."
+    }
+   ],
+   "guidance": "Use in first-person essays to show a position that developed.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:11",
+   "title": "Impersonal close",
+   "section": "conclusions",
+   "purposes": [
+    "position",
+    "evidence",
+    "limitations"
+   ],
+   "aliases": [],
+   "body": "The balance of the evidence supports [your claim], while leaving [open point] unresolved.",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[open point]",
+     "label": "Open point",
+     "help": "Replace with your own wording for: open point."
+    }
+   ],
+   "guidance": "Use for a measured impersonal ending.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:12",
+   "title": "Cost of ignoring",
+   "section": "conclusions",
+   "purposes": [
+    "significance"
+   ],
+   "aliases": [],
+   "body": "Ignoring [your claim] would leave [problem] unaddressed, with [likely cost] for [group].",
+   "placeholders": [
+    {
+     "token": "[your claim]",
+     "label": "Your claim",
+     "help": "Replace with your own wording for: your claim."
+    },
+    {
+     "token": "[problem]",
+     "label": "Problem",
+     "help": "Replace with your own wording for: problem."
+    },
+    {
+     "token": "[likely cost]",
+     "label": "Likely cost",
+     "help": "Replace with your own wording for: likely cost."
+    },
+    {
+     "token": "[group]",
+     "label": "Group",
+     "help": "Replace with your own wording for: group."
+    }
+   ],
+   "guidance": "Use when inaction has a describable cost. Avoid inflating it.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:13",
+   "title": "Distinguish what was shown",
+   "section": "conclusions",
+   "purposes": [
+    "limitations",
+    "position"
+   ],
+   "aliases": [],
+   "body": "What this essay has shown is [shown]. What it has not shown is [not shown]. Keeping that distinction clear strengthens, rather than weakens, the conclusion.",
+   "placeholders": [
+    {
+     "token": "[shown]",
+     "label": "What was shown",
+     "help": "Replace with your own wording for: shown."
+    },
+    {
+     "token": "[not shown]",
+     "label": "What was not shown",
+     "help": "Replace with your own wording for: not shown."
+    }
+   ],
+   "guidance": "Use when precision about scope is a strength.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:14",
+   "title": "Closing synthesis of sources",
+   "section": "conclusions",
+   "purposes": [
+    "synthesis",
+    "position"
+   ],
+   "aliases": [],
+   "body": "Where [source A] emphasised [factor A] and [source B] emphasised [factor B], this essay has argued the two belong together in explaining [topic].",
+   "placeholders": [
+    {
+     "token": "[source A]",
+     "label": "Source A",
+     "help": "Replace with your own wording for: source A."
+    },
+    {
+     "token": "[factor A]",
+     "label": "Factor A",
+     "help": "Replace with your own wording for: factor A."
+    },
+    {
+     "token": "[source B]",
+     "label": "Source B",
+     "help": "Replace with your own wording for: source B."
+    },
+    {
+     "token": "[factor B]",
+     "label": "Factor B",
+     "help": "Replace with your own wording for: factor B."
+    },
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    }
+   ],
+   "guidance": "Use when your contribution is joining two accounts.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:conclusions:15",
+   "title": "Grounded final line",
+   "section": "conclusions",
+   "purposes": [
+    "position"
+   ],
+   "aliases": [],
+   "body": "In the end, [topic] is best understood as [your final characterisation], because [short reason].",
+   "placeholders": [
+    {
+     "token": "[topic]",
+     "label": "Topic",
+     "help": "Replace with your own wording for: topic."
+    },
+    {
+     "token": "[your final characterisation]",
+     "label": "Final characterisation",
+     "help": "Replace with your own wording for: your final characterisation."
+    },
+    {
+     "token": "[short reason]",
+     "label": "Short reason",
+     "help": "Replace with your own wording for: short reason."
+    }
+   ],
+   "guidance": "Use for a single closing sentence that characterises, not sloganeers.",
+   "origin": "bundled"
+  },
+  {
+   "id": "bundled:transitions:01",
+   "title": "Add a point: moreover",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Moreover, [additional point].",
+   "placeholders": [
+    {
+     "token": "[additional point]",
+     "label": "Additional point",
+     "help": "Replace with your own wording for: additional point."
+    }
+   ],
+   "guidance": "Signals an added point of similar weight.",
+   "origin": "bundled",
+   "subgroup": "addition"
+  },
+  {
+   "id": "bundled:transitions:02",
+   "title": "Add a point: in addition",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "In addition to [previous point], [additional point].",
+   "placeholders": [
+    {
+     "token": "[previous point]",
+     "label": "Previous point",
+     "help": "Replace with your own wording for: previous point."
+    },
+    {
+     "token": "[additional point]",
+     "label": "Additional point",
+     "help": "Replace with your own wording for: additional point."
+    }
+   ],
+   "guidance": "Signals an addition tied to a named previous point.",
+   "origin": "bundled",
+   "subgroup": "addition"
+  },
+  {
+   "id": "bundled:transitions:03",
+   "title": "Add a supporting detail",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Alongside this, [supporting detail].",
+   "placeholders": [
+    {
+     "token": "[supporting detail]",
+     "label": "Supporting detail",
+     "help": "Replace with your own wording for: supporting detail."
+    }
+   ],
+   "guidance": "Adds a parallel detail without ranking it.",
+   "origin": "bundled",
+   "subgroup": "addition"
+  },
+  {
+   "id": "bundled:transitions:04",
+   "title": "Add a further reason",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "A further reason is that [reason].",
+   "placeholders": [
+    {
+     "token": "[reason]",
+     "label": "Reason",
+     "help": "Replace with your own wording for: reason."
+    }
+   ],
+   "guidance": "Adds another reason in a reason-giving sequence.",
+   "origin": "bundled",
+   "subgroup": "addition"
+  },
+  {
+   "id": "bundled:transitions:05",
+   "title": "Build on the point",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Building on that point, [extension].",
+   "placeholders": [
+    {
+     "token": "[extension]",
+     "label": "Extension",
+     "help": "Replace with your own wording for: extension."
+    }
+   ],
+   "guidance": "Signals you are extending, not merely listing.",
+   "origin": "bundled",
+   "subgroup": "addition"
+  },
+  {
+   "id": "bundled:transitions:06",
+   "title": "Contrast: however",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "However, [contrasting point].",
+   "placeholders": [
+    {
+     "token": "[contrasting point]",
+     "label": "Contrasting point",
+     "help": "Replace with your own wording for: contrasting point."
+    }
+   ],
+   "guidance": "Signals a turn against the expectation just created.",
+   "origin": "bundled",
+   "subgroup": "contrast"
+  },
+  {
+   "id": "bundled:transitions:07",
+   "title": "Contrast: by contrast",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "By contrast, [contrasting case or point].",
+   "placeholders": [
+    {
+     "token": "[contrasting case or point]",
+     "label": "Contrasting case or point",
+     "help": "Replace with your own wording for: contrasting case or point."
+    }
+   ],
+   "guidance": "Signals a direct comparison between two cases.",
+   "origin": "bundled",
+   "subgroup": "contrast"
+  },
+  {
+   "id": "bundled:transitions:08",
+   "title": "Contrast: whereas",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Whereas [case A pattern], [case B pattern].",
+   "placeholders": [
+    {
+     "token": "[case A pattern]",
+     "label": "Pattern in case A",
+     "help": "Replace with your own wording for: case A pattern."
+    },
+    {
+     "token": "[case B pattern]",
+     "label": "Pattern in case B",
+     "help": "Replace with your own wording for: case B pattern."
+    }
+   ],
+   "guidance": "Joins two contrasting patterns in one sentence.",
+   "origin": "bundled",
+   "subgroup": "contrast"
+  },
+  {
+   "id": "bundled:transitions:09",
+   "title": "Contrast: on the other hand",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "On the other hand, [alternative consideration].",
+   "placeholders": [
+    {
+     "token": "[alternative consideration]",
+     "label": "Alternative consideration",
+     "help": "Replace with your own wording for: alternative consideration."
+    }
+   ],
+   "guidance": "Introduces a consideration from the other side.",
+   "origin": "bundled",
+   "subgroup": "contrast"
+  },
+  {
+   "id": "bundled:transitions:10",
+   "title": "Contrast: yet",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Yet [unexpected point].",
+   "placeholders": [
+    {
+     "token": "[unexpected point]",
+     "label": "Unexpected point",
+     "help": "Replace with your own wording for: unexpected point."
+    }
+   ],
+   "guidance": "A short, strong turn. Use when the contrast is sharp.",
+   "origin": "bundled",
+   "subgroup": "contrast"
+  },
+  {
+   "id": "bundled:transitions:11",
+   "title": "Example: for example",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "For example, [example].",
+   "placeholders": [
+    {
+     "token": "[example]",
+     "label": "Example",
+     "help": "Replace with your own wording for: example."
+    }
+   ],
+   "guidance": "Introduces an illustration of the point just made.",
+   "origin": "bundled",
+   "subgroup": "example"
+  },
+  {
+   "id": "bundled:transitions:12",
+   "title": "Example: for instance",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "For instance, [instance].",
+   "placeholders": [
+    {
+     "token": "[instance]",
+     "label": "Instance",
+     "help": "Replace with your own wording for: instance."
+    }
+   ],
+   "guidance": "Same job as for example; vary wording across a long piece.",
+   "origin": "bundled",
+   "subgroup": "example"
+  },
+  {
+   "id": "bundled:transitions:13",
+   "title": "Example: a case in point",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "A case in point is [case], where [detail].",
+   "placeholders": [
+    {
+     "token": "[case]",
+     "label": "Case",
+     "help": "Replace with your own wording for: case."
+    },
+    {
+     "token": "[detail]",
+     "label": "Relevant detail",
+     "help": "Replace with your own wording for: detail."
+    }
+   ],
+   "guidance": "Introduces a case and the detail that makes it relevant.",
+   "origin": "bundled",
+   "subgroup": "example"
+  },
+  {
+   "id": "bundled:transitions:14",
+   "title": "Example: consider",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Consider [case].",
+   "placeholders": [
+    {
+     "token": "[case]",
+     "label": "Case",
+     "help": "Replace with your own wording for: case."
+    }
+   ],
+   "guidance": "Invites the reader to examine a case you then analyse.",
+   "origin": "bundled",
+   "subgroup": "example"
+  },
+  {
+   "id": "bundled:transitions:15",
+   "title": "Effect: as a result",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "As a result, [effect].",
+   "placeholders": [
+    {
+     "token": "[effect]",
+     "label": "Effect",
+     "help": "Replace with your own wording for: effect."
+    }
+   ],
+   "guidance": "Signals a consequence of what preceded it.",
+   "origin": "bundled",
+   "subgroup": "cause-effect"
+  },
+  {
+   "id": "bundled:transitions:16",
+   "title": "Effect: consequently",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Consequently, [consequence].",
+   "placeholders": [
+    {
+     "token": "[consequence]",
+     "label": "Consequence",
+     "help": "Replace with your own wording for: consequence."
+    }
+   ],
+   "guidance": "A formal signal of consequence.",
+   "origin": "bundled",
+   "subgroup": "cause-effect"
+  },
+  {
+   "id": "bundled:transitions:17",
+   "title": "Cause: because",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "This happens because [cause].",
+   "placeholders": [
+    {
+     "token": "[cause]",
+     "label": "Cause",
+     "help": "Replace with your own wording for: cause."
+    }
+   ],
+   "guidance": "Names the cause after stating the effect.",
+   "origin": "bundled",
+   "subgroup": "cause-effect"
+  },
+  {
+   "id": "bundled:transitions:18",
+   "title": "Cause: owing to",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Owing to [cause], [effect].",
+   "placeholders": [
+    {
+     "token": "[cause]",
+     "label": "Cause",
+     "help": "Replace with your own wording for: cause."
+    },
+    {
+     "token": "[effect]",
+     "label": "Effect",
+     "help": "Replace with your own wording for: effect."
+    }
+   ],
+   "guidance": "Puts the cause first in a compact form.",
+   "origin": "bundled",
+   "subgroup": "cause-effect"
+  },
+  {
+   "id": "bundled:transitions:19",
+   "title": "Effect: this leads to",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "This leads to [next effect], because [reasoning].",
+   "placeholders": [
+    {
+     "token": "[next effect]",
+     "label": "Next effect",
+     "help": "Replace with your own wording for: next effect."
+    },
+    {
+     "token": "[reasoning]",
+     "label": "Your reasoning",
+     "help": "Replace with your own wording for: reasoning."
+    }
+   ],
+   "guidance": "Signals a chain step and asks you to supply the reasoning.",
+   "origin": "bundled",
+   "subgroup": "cause-effect"
+  },
+  {
+   "id": "bundled:transitions:20",
+   "title": "Concede: admittedly",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Admittedly, [conceded point].",
+   "placeholders": [
+    {
+     "token": "[conceded point]",
+     "label": "Conceded point",
+     "help": "Replace with your own wording for: conceded point."
+    }
+   ],
+   "guidance": "Concedes a point before continuing your argument.",
+   "origin": "bundled",
+   "subgroup": "concession"
+  },
+  {
+   "id": "bundled:transitions:21",
+   "title": "Concede: although",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Although [conceded point], [your point].",
+   "placeholders": [
+    {
+     "token": "[conceded point]",
+     "label": "Conceded point",
+     "help": "Replace with your own wording for: conceded point."
+    },
+    {
+     "token": "[your point]",
+     "label": "Your point",
+     "help": "Replace with your own wording for: your point."
+    }
+   ],
+   "guidance": "Holds concession and claim in one sentence.",
+   "origin": "bundled",
+   "subgroup": "concession"
+  },
+  {
+   "id": "bundled:transitions:22",
+   "title": "Concede: even so",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Even so, [your point].",
+   "placeholders": [
+    {
+     "token": "[your point]",
+     "label": "Your point",
+     "help": "Replace with your own wording for: your point."
+    }
+   ],
+   "guidance": "Returns to your point after a concession just made.",
+   "origin": "bundled",
+   "subgroup": "concession"
+  },
+  {
+   "id": "bundled:transitions:23",
+   "title": "Concede: granted",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Granted, [conceded point]; still, [your point].",
+   "placeholders": [
+    {
+     "token": "[conceded point]",
+     "label": "Conceded point",
+     "help": "Replace with your own wording for: conceded point."
+    },
+    {
+     "token": "[your point]",
+     "label": "Your point",
+     "help": "Replace with your own wording for: your point."
+    }
+   ],
+   "guidance": "A balanced concession and return in one sentence.",
+   "origin": "bundled",
+   "subgroup": "concession"
+  },
+  {
+   "id": "bundled:transitions:24",
+   "title": "Emphasise: in particular",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "In particular, [emphasised point].",
+   "placeholders": [
+    {
+     "token": "[emphasised point]",
+     "label": "Emphasised point",
+     "help": "Replace with your own wording for: emphasised point."
+    }
+   ],
+   "guidance": "Picks out the most important part of a larger point.",
+   "origin": "bundled",
+   "subgroup": "emphasis"
+  },
+  {
+   "id": "bundled:transitions:25",
+   "title": "Emphasise: notably",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Notably, [notable point].",
+   "placeholders": [
+    {
+     "token": "[notable point]",
+     "label": "Notable point",
+     "help": "Replace with your own wording for: notable point."
+    }
+   ],
+   "guidance": "Flags a point as worth attention without overstating it.",
+   "origin": "bundled",
+   "subgroup": "emphasis"
+  },
+  {
+   "id": "bundled:transitions:26",
+   "title": "Emphasise: the key point",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "The key point is that [key point].",
+   "placeholders": [
+    {
+     "token": "[key point]",
+     "label": "Key point",
+     "help": "Replace with your own wording for: key point."
+    }
+   ],
+   "guidance": "Names one point as central. Use once per section at most.",
+   "origin": "bundled",
+   "subgroup": "emphasis"
+  },
+  {
+   "id": "bundled:transitions:27",
+   "title": "Emphasise: above all",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Above all, [most important point].",
+   "placeholders": [
+    {
+     "token": "[most important point]",
+     "label": "Most important point",
+     "help": "Replace with your own wording for: most important point."
+    }
+   ],
+   "guidance": "Ranks a point highest. Reserve for a genuine ranking.",
+   "origin": "bundled",
+   "subgroup": "emphasis"
+  },
+  {
+   "id": "bundled:transitions:28",
+   "title": "Sequence: first",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "First, [first step or point].",
+   "placeholders": [
+    {
+     "token": "[first step or point]",
+     "label": "First step or point",
+     "help": "Replace with your own wording for: first step or point."
+    }
+   ],
+   "guidance": "Opens an ordered series.",
+   "origin": "bundled",
+   "subgroup": "sequence"
+  },
+  {
+   "id": "bundled:transitions:29",
+   "title": "Sequence: next",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Next, [next step or point].",
+   "placeholders": [
+    {
+     "token": "[next step or point]",
+     "label": "Next step or point",
+     "help": "Replace with your own wording for: next step or point."
+    }
+   ],
+   "guidance": "Moves an ordered series forward.",
+   "origin": "bundled",
+   "subgroup": "sequence"
+  },
+  {
+   "id": "bundled:transitions:30",
+   "title": "Sequence: meanwhile",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Meanwhile, [parallel development].",
+   "placeholders": [
+    {
+     "token": "[parallel development]",
+     "label": "Parallel development",
+     "help": "Replace with your own wording for: parallel development."
+    }
+   ],
+   "guidance": "Signals something happening at the same time, not after.",
+   "origin": "bundled",
+   "subgroup": "sequence"
+  },
+  {
+   "id": "bundled:transitions:31",
+   "title": "Sequence: finally",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Finally, [final step or point].",
+   "placeholders": [
+    {
+     "token": "[final step or point]",
+     "label": "Final step or point",
+     "help": "Replace with your own wording for: final step or point."
+    }
+   ],
+   "guidance": "Closes an ordered series.",
+   "origin": "bundled",
+   "subgroup": "sequence"
+  },
+  {
+   "id": "bundled:transitions:32",
+   "title": "Conclude: in short",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "In short, [summary].",
+   "placeholders": [
+    {
+     "token": "[summary]",
+     "label": "Summary",
+     "help": "Replace with your own wording for: summary."
+    }
+   ],
+   "guidance": "Compresses the preceding argument into one statement.",
+   "origin": "bundled",
+   "subgroup": "conclusion"
+  },
+  {
+   "id": "bundled:transitions:33",
+   "title": "Conclude: overall",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Overall, [overall judgement].",
+   "placeholders": [
+    {
+     "token": "[overall judgement]",
+     "label": "Overall judgement",
+     "help": "Replace with your own wording for: overall judgement."
+    }
+   ],
+   "guidance": "Signals a judgement over the whole, not one part.",
+   "origin": "bundled",
+   "subgroup": "conclusion"
+  },
+  {
+   "id": "bundled:transitions:34",
+   "title": "Conclude: taken together",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Taken together, [combined conclusion].",
+   "placeholders": [
+    {
+     "token": "[combined conclusion]",
+     "label": "Combined conclusion",
+     "help": "Replace with your own wording for: combined conclusion."
+    }
+   ],
+   "guidance": "Signals a conclusion drawn from several points jointly.",
+   "origin": "bundled",
+   "subgroup": "conclusion"
+  },
+  {
+   "id": "bundled:transitions:35",
+   "title": "Conclude: ultimately",
+   "section": "transitions",
+   "purposes": [
+    "connecting"
+   ],
+   "aliases": [],
+   "body": "Ultimately, [final position].",
+   "placeholders": [
+    {
+     "token": "[final position]",
+     "label": "Final position",
+     "help": "Replace with your own wording for: final position."
+    }
+   ],
+   "guidance": "Signals the position the argument settles on.",
+   "origin": "bundled",
+   "subgroup": "conclusion"
+  }
+ ]
+}

@@ -1126,5 +1126,106 @@ check(
 	renderPassage(lightResult),
 );
 
+// ---- templates (Jason, 2026-11-30: the Argument Library templates
+// belong in Reword) ----------------------------------------------------
+
+import {
+	TEMPLATE_PURPOSES,
+	TEMPLATE_SECTIONS,
+	fillTemplate,
+	filterTemplates,
+	firstOpenPlaceholder,
+} from '../src/core/templates';
+import { TEMPLATES } from '../src/data';
+
+check('templates: 120 bundled entries ship', TEMPLATES.length === 120);
+check(
+	'templates: every entry sits in a known section',
+	TEMPLATES.every((t) =>
+		TEMPLATE_SECTIONS.some((s) => s.id === t.section),
+	),
+);
+check(
+	'templates: every purpose is a known purpose',
+	TEMPLATES.every((t) =>
+		t.purposes.every((p) => TEMPLATE_PURPOSES.some((x) => x.id === p)),
+	),
+);
+check(
+	'templates: every placeholder token stands in its body',
+	TEMPLATES.every((t) =>
+		t.placeholders.every((p) => t.body.includes(p.token)),
+	),
+);
+const noFilter = {
+	section: null,
+	purpose: null,
+	query: '',
+	favoritesOnly: false,
+	favorites: new Set<string>(),
+};
+eq(
+	'templates: no filter returns all',
+	filterTemplates(TEMPLATES, noFilter).length,
+	120,
+);
+eq(
+	'templates: section filter counts thesis entries',
+	filterTemplates(TEMPLATES, { ...noFilter, section: 'thesis' }).length,
+	15,
+);
+check(
+	'templates: purpose filter keeps only matching entries',
+	filterTemplates(TEMPLATES, { ...noFilter, purpose: 'position' }).every(
+		(t) => t.purposes.includes('position'),
+	),
+);
+check(
+	'templates: search finds by alias wording',
+	filterTemplates(TEMPLATES, { ...noFilter, query: 'central claim' })
+		.length >= 1,
+);
+eq(
+	'templates: favorites only returns starred entries',
+	filterTemplates(TEMPLATES, {
+		...noFilter,
+		favoritesOnly: true,
+		favorites: new Set(['bundled:thesis:01']),
+	}).map((t) => t.id),
+	['bundled:thesis:01'],
+);
+const thesisOne = TEMPLATES.find((t) => t.id === 'bundled:thesis:01');
+check('templates: thesis fixture exists', thesisOne !== undefined);
+if (thesisOne) {
+	eq(
+		'templates: fill replaces every filled placeholder',
+		fillTemplate(
+			thesisOne,
+			new Map([
+				['[your claim]', 'the method works'],
+				['[reason one]', 'it is faster'],
+				['[reason two]', 'it is cheaper'],
+			]),
+		),
+		'I argue that the method works because it is faster and it is cheaper.',
+	);
+	const partial = fillTemplate(
+		thesisOne,
+		new Map([['[your claim]', 'the method works']]),
+	);
+	check(
+		'templates: unfilled placeholders keep their token',
+		partial.includes('[reason one]') && !partial.includes('[your claim]'),
+		partial,
+	);
+	const open = firstOpenPlaceholder(partial);
+	check(
+		'templates: first open placeholder is located',
+		open !== null &&
+			partial.slice(open.start, open.end) === '[reason one]',
+		JSON.stringify(open),
+	);
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exitCode = 1;

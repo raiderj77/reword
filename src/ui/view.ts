@@ -7,7 +7,15 @@ import {
 	WorkspaceLeaf,
 } from 'obsidian';
 import type RewordPlugin from '../main';
-import { BANK, PARAPHRASES } from '../data';
+import { BANK, PARAPHRASES, TEMPLATES } from '../data';
+import {
+	TEMPLATE_PURPOSES,
+	TEMPLATE_SECTIONS,
+	fillTemplate,
+	filterTemplates,
+	firstOpenPlaceholder,
+} from '../core/templates';
+import type { TemplateEntry } from '../core/templates';
 import {
 	buildReplacement,
 	findParaphraseMatch,
@@ -78,6 +86,13 @@ export class RewordView extends ItemView {
 	private paraphraseResultsEl!: HTMLDivElement;
 	private synonymResultsEl!: HTMLDivElement;
 	private fileInputEl!: HTMLInputElement;
+	private templateResultsEl!: HTMLDivElement;
+	private templateSection: string | null = null;
+	private templatePurpose: string | null = null;
+	private templateQuery = '';
+	private templateFavoritesOnly = false;
+	private openTemplateId: string | null = null;
+	private templateValues = new Map<string, string>();
 
 	constructor(leaf: WorkspaceLeaf, plugin: RewordPlugin) {
 		super(leaf);
@@ -104,6 +119,7 @@ export class RewordView extends ItemView {
 		this.buildHeader(container);
 		this.buildParaphraseSection(container);
 		this.buildSynonymsSection(container);
+		this.buildTemplatesSection(container);
 		this.buildImportSection(container);
 		this.registerCaptureListeners();
 		this.renderWorkingBox();
@@ -189,6 +205,194 @@ export class RewordView extends ItemView {
 		});
 		button.addEventListener('click', () => this.runLeadAction('synonyms'));
 		this.synonymResultsEl = section.createDiv({ cls: 'reword-results' });
+	}
+
+	private buildTemplatesSection(container: HTMLElement): void {
+		const section = container.createDiv({ cls: 'reword-section' });
+		section.createEl('h4', { text: 'Templates' });
+
+		const sectionSelect = section.createEl('select', {
+			cls: 'reword-library-select',
+		});
+		const allSections = sectionSelect.createEl('option', {
+			text: 'All sections',
+		});
+		allSections.value = '';
+		for (const item of TEMPLATE_SECTIONS) {
+			const option = sectionSelect.createEl('option', {
+				text: item.name,
+			});
+			option.value = item.id;
+		}
+		sectionSelect.addEventListener('change', () => {
+			this.templateSection = sectionSelect.value || null;
+			this.renderTemplates();
+		});
+
+		const purposeSelect = section.createEl('select', {
+			cls: 'reword-library-select',
+		});
+		const allPurposes = purposeSelect.createEl('option', {
+			text: 'All purposes',
+		});
+		allPurposes.value = '';
+		for (const item of TEMPLATE_PURPOSES) {
+			const option = purposeSelect.createEl('option', {
+				text: item.name,
+			});
+			option.value = item.id;
+		}
+		purposeSelect.addEventListener('change', () => {
+			this.templatePurpose = purposeSelect.value || null;
+			this.renderTemplates();
+		});
+
+		const search = section.createEl('input', {
+			cls: 'reword-search-input',
+			attr: { type: 'text', placeholder: 'Search templates' },
+		});
+		search.addEventListener('input', () => {
+			this.templateQuery = search.value;
+			this.renderTemplates();
+		});
+
+		const favRow = section.createDiv({ cls: 'reword-row' });
+		const favToggle = favRow.createEl('input', {
+			attr: { type: 'checkbox' },
+		});
+		favRow.createSpan({ text: 'Favorites only', cls: 'reword-note' });
+		favToggle.addEventListener('change', () => {
+			this.templateFavoritesOnly = favToggle.checked;
+			this.renderTemplates();
+		});
+
+		this.templateResultsEl = section.createDiv({ cls: 'reword-results' });
+		this.renderTemplates();
+	}
+
+	/** Bring the Templates section into view (the Insert template command). */
+	showTemplates(): void {
+		this.templateResultsEl?.scrollIntoView({ block: 'start' });
+	}
+
+	private renderTemplates(): void {
+		const el = this.templateResultsEl;
+		if (!el) return;
+		el.empty();
+		const favorites = new Set(this.plugin.data.templateFavorites);
+		const matches = filterTemplates(TEMPLATES, {
+			section: this.templateSection,
+			purpose: this.templatePurpose,
+			query: this.templateQuery,
+			favoritesOnly: this.templateFavoritesOnly,
+			favorites,
+		});
+		if (matches.length === 0) {
+			el.createDiv({
+				cls: 'reword-note',
+				text: 'No templates match. Try a different section, purpose, or search.',
+			});
+			return;
+		}
+		el.createDiv({
+			cls: 'reword-note',
+			text: `${matches.length} template${matches.length === 1 ? '' : 's'}`,
+		});
+		for (const entry of matches) {
+			this.renderTemplateCard(el, entry, favorites.has(entry.id));
+		}
+	}
+
+	private renderTemplateCard(
+		parent: HTMLElement,
+		entry: TemplateEntry,
+		isFavorite: boolean,
+	): void {
+		const card = parent.createDiv({ cls: 'reword-result-card' });
+		const titleRow = card.createDiv({ cls: 'reword-row' });
+		const title = titleRow.createEl('button', {
+			text: entry.title,
+			cls: 'reword-template-title',
+		});
+		title.addEventListener('click', () => {
+			this.openTemplateId =
+				this.openTemplateId === entry.id ? null : entry.id;
+			this.templateValues = new Map();
+			this.renderTemplates();
+		});
+		const star = titleRow.createEl('button', {
+			text: isFavorite ? 'Starred' : 'Star',
+			cls: 'reword-small-button',
+		});
+		star.addEventListener('click', () => {
+			void this.toggleTemplateFavorite(entry.id);
+		});
+		if (this.openTemplateId !== entry.id) return;
+
+		card.createDiv({ cls: 'reword-passage', text: entry.body });
+		if (entry.guidance) {
+			card.createDiv({ cls: 'reword-note', text: entry.guidance });
+		}
+		for (const placeholder of entry.placeholders) {
+			const row = card.createDiv({ cls: 'reword-row' });
+			row.createSpan({ text: placeholder.label, cls: 'reword-note' });
+			const input = row.createEl('input', {
+				cls: 'reword-library-input',
+				attr: { type: 'text' },
+			});
+			input.value = this.templateValues.get(placeholder.token) ?? '';
+			input.addEventListener('input', () => {
+				this.templateValues.set(placeholder.token, input.value);
+			});
+		}
+		const insert = card.createEl('button', {
+			text: 'Insert into note',
+			cls: 'reword-action-button mod-cta',
+		});
+		insert.addEventListener('click', () => this.insertTemplate(entry));
+	}
+
+	private async toggleTemplateFavorite(id: string): Promise<void> {
+		const favorites = new Set(this.plugin.data.templateFavorites);
+		if (favorites.has(id)) favorites.delete(id);
+		else favorites.add(id);
+		this.plugin.data.templateFavorites = [...favorites];
+		await this.plugin.savePluginData();
+		this.renderTemplates();
+	}
+
+	private insertTemplate(entry: TemplateEntry): void {
+		const view =
+			this.app.workspace.getActiveViewOfType(MarkdownView) ??
+			this.app.workspace
+				.getLeavesOfType('markdown')
+				.map((leaf) => leaf.view)
+				.find((v): v is MarkdownView => v instanceof MarkdownView);
+		if (!view) {
+			this.setStatus('Open a note first, then insert the template.');
+			return;
+		}
+		const editor = view.editor;
+		const text = fillTemplate(entry, this.templateValues);
+		const from = editor.getCursor('from');
+		const to = editor.getCursor('to');
+		const startOffset = editor.posToOffset(from);
+		editor.replaceRange(text, from, to);
+		const open = firstOpenPlaceholder(text);
+		if (open) {
+			editor.setSelection(
+				editor.offsetToPos(startOffset + open.start),
+				editor.offsetToPos(startOffset + open.end),
+			);
+		} else {
+			editor.setCursor(editor.offsetToPos(startOffset + text.length));
+		}
+		editor.focus();
+		this.setStatus(
+			open
+				? 'Template inserted. The first blank is selected, fill it in.'
+				: 'Template inserted.',
+		);
 	}
 
 	private buildImportSection(container: HTMLElement): void {

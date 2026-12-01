@@ -14,6 +14,8 @@ The panel is titled **Academic Writing** and opens in the right sidebar. It carr
 
 **Synonyms.** Select a word and press **Synonyms for selection**. The word bank (1,519 headwords, 7,881 alternatives, covering academic writing first and general writing alongside it) lists every alternative for that word in a dropdown, with register and usage notes where they matter. If the selected word is itself a listed alternative, the panel shows the headwords it belongs to. Picking an alternative swaps it into the text, leaving any punctuation around the word untouched.
 
+**Templates.** The 120 bundled sentence templates from Argument Library live here too: thesis statements, introduction starters, topic sentences, paragraph frameworks, conclusions, and transitions. Filter by section or by purpose (stating a position, presenting evidence, conceding a point, and twelve more), or search. Open a template, fill its bracketed blanks, and press **Insert into note**; blanks you leave empty stay bracketed in the note and the first one is selected so you can type straight into it. Star the templates you reach for and filter to favorites only.
+
 **Import your writing.** One button imports your own documents (TXT, MD, and DOCX) with the file picker or by dropping files onto the panel. Imported text is stored in the plugin's data on this device. PDF is not yet supported, and the panel says so when a PDF is offered rather than pretending.
 
 ## Placement
@@ -25,6 +27,7 @@ The panel opens in the right sidebar by default. Use the toggle at the top of th
 - **Reword: Open panel**
 - **Reword: Paraphrase selection**
 - **Reword: Synonyms for selection**
+- **Reword: Insert template**
 
 ## Privacy
 

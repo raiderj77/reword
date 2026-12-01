@@ -52,10 +52,13 @@ export interface RewordData {
 	placement: PanelPlacement;
 	libraries: Library[];
 	activeLibraryId: string | null;
+	/** Ids of bundled templates the writer has starred. */
+	templateFavorites: string[];
 }
 
 export const DEFAULT_DATA: RewordData = {
 	placement: 'right',
 	libraries: [],
 	activeLibraryId: null,
+	templateFavorites: [],
 };

@@ -43,6 +43,14 @@ export default class RewordPlugin extends Plugin {
 			},
 		});
 
+		this.addCommand({
+			id: 'insert-template',
+			name: 'Insert template',
+			callback: () => {
+				void this.activateView().then((view) => view?.showTemplates());
+			},
+		});
+
 		this.addSettingTab(new RewordSettingTab(this.app, this));
 	}
 
@@ -54,6 +62,7 @@ export default class RewordPlugin extends Plugin {
 			placement: stored?.placement ?? DEFAULT_DATA.placement,
 			libraries: stored?.libraries ?? [],
 			activeLibraryId: stored?.activeLibraryId ?? null,
+			templateFavorites: stored?.templateFavorites ?? [],
 		};
 	}
 
