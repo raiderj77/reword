@@ -22,6 +22,7 @@ import {
 	shouldUsePassage,
 } from '../core/passage';
 import type { PassageResult, PassageSwap } from '../core/passage';
+import { deferDropdownClose } from '../core/dropdown';
 import { checkApplyTarget, resolveTarget } from '../core/target';
 import type { LiveTarget } from '../core/target';
 import { chunkText } from '../core/chunk';
@@ -559,10 +560,20 @@ export class RewordView extends ItemView {
 			this.renderWorkingBox();
 		});
 		select.addEventListener('blur', () => {
-			if (this.openDropdown?.swapId === swap.id) {
-				this.openDropdown = null;
-				this.renderWorkingBox();
-			}
+			// Deferred, never synchronous: closing re-renders the box
+			// and moves the panel buttons mid-click, which eats the
+			// click that caused the blur (see core/dropdown.ts).
+			deferDropdownClose(
+				() => {
+					if (this.openDropdown?.swapId === swap.id) {
+						this.openDropdown = null;
+						this.renderWorkingBox();
+					}
+				},
+				(run) => {
+					window.setTimeout(run, 0);
+				},
+			);
 		});
 		window.setTimeout(() => select.focus(), 0);
 	}

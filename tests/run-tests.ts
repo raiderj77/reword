@@ -12,6 +12,7 @@ import {
 	lookupWord,
 	normalizeLookupWord,
 } from '../src/core/bank';
+import { deferDropdownClose } from '../src/core/dropdown';
 import { checkApplyTarget, resolveTarget } from '../src/core/target';
 import { chunkText } from '../src/core/chunk';
 import { searchPassages } from '../src/core/search';
@@ -934,6 +935,36 @@ if (tapHelpSwap) {
 			tapRender.includes('recipients use their own'),
 		tapRender,
 	);
+}
+
+// ---- dropdown close timing ---------------------------------------------------
+//
+// Regression (1.4.1): a swap dropdown's blur closed it synchronously,
+// re-rendering the working box on mousedown and moving the panel's
+// buttons out from under the in-flight click, so "Another version"
+// silently did nothing at the bottom placement. The close must be
+// deferred past the click that caused the blur.
+
+{
+	let scheduled: (() => void) | null = null;
+	let closes = 0;
+	deferDropdownClose(
+		() => {
+			closes += 1;
+		},
+		(run) => {
+			scheduled = run;
+		},
+	);
+	check(
+		'dropdown close is not run synchronously on blur',
+		closes === 0 && scheduled !== null,
+	);
+	if (scheduled) {
+		const run: () => void = scheduled;
+		run();
+	}
+	check('dropdown close runs once when the tick flushes', closes === 1);
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
