@@ -21,7 +21,11 @@ import {
 	setSwapChoice,
 	shouldUsePassage,
 } from '../core/passage';
-import type { PassageResult, PassageSwap } from '../core/passage';
+import type {
+	ParaphraseStrength,
+	PassageResult,
+	PassageSwap,
+} from '../core/passage';
 import { deferDropdownClose } from '../core/dropdown';
 import { checkApplyTarget, resolveTarget } from '../core/target';
 import type { LiveTarget } from '../core/target';
@@ -68,6 +72,7 @@ export class RewordView extends ItemView {
 	private tap: TapState | null = null;
 	private openDropdown: { result: PassageResult; swapId: number } | null =
 		null;
+	private strength: ParaphraseStrength = 'moderate';
 	private statusEl!: HTMLDivElement;
 	private workingBoxEl!: HTMLDivElement;
 	private paraphraseResultsEl!: HTMLDivElement;
@@ -153,6 +158,22 @@ export class RewordView extends ItemView {
 			cls: 'reword-dark-button',
 		});
 		another.addEventListener('click', () => this.anotherVersion());
+
+		const strengthRow = section.createDiv({ cls: 'reword-button-row' });
+		strengthRow.createSpan({ text: 'Strength', cls: 'reword-note' });
+		const strengthSelect = strengthRow.createEl('select', {
+			cls: 'reword-strength-select',
+		});
+		for (const level of ['light', 'moderate', 'substantial'] as const) {
+			const option = strengthSelect.createEl('option', {
+				text: level.charAt(0).toUpperCase() + level.slice(1),
+			});
+			option.value = level;
+			if (level === this.strength) option.selected = true;
+		}
+		strengthSelect.addEventListener('change', () => {
+			this.strength = strengthSelect.value as ParaphraseStrength;
+		});
 
 		this.paraphraseResultsEl = section.createDiv({
 			cls: 'reword-results',
@@ -596,6 +617,7 @@ export class RewordView extends ItemView {
 			PARAPHRASES,
 			BANK,
 			version,
+			{ strength: this.strength },
 		);
 		this.paraphraseResultsEl.empty();
 		if (result.swapCount === 0) {
@@ -619,6 +641,24 @@ export class RewordView extends ItemView {
 			cls: 'reword-note',
 			text: 'Tap a green word to choose from its alternatives, or to put the original back.',
 		});
+		const reasonCounts = new Map<string, number>();
+		for (const segment of result.segments) {
+			if (segment.type !== 'swap' || !segment.swap.reason) continue;
+			reasonCounts.set(
+				segment.swap.reason,
+				(reasonCounts.get(segment.swap.reason) ?? 0) + 1,
+			);
+		}
+		if (reasonCounts.size > 0) {
+			this.paraphraseResultsEl.createDiv({
+				cls: 'reword-note',
+				text:
+					'Changes: ' +
+					[...reasonCounts.entries()]
+						.map(([reason, count]) => `${reason} (${count})`)
+						.join(', '),
+			});
+		}
 		this.renderApplyActions(
 			() => this.applyPassageResult(state),
 			() => {
@@ -663,6 +703,7 @@ export class RewordView extends ItemView {
 			PARAPHRASES,
 			BANK,
 			1,
+			{ strength: this.strength },
 		);
 		if (result.swapCount === 0) {
 			this.setStatus('No swappable words in that text yet.');

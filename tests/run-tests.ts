@@ -36,6 +36,12 @@ import {
 	shouldUsePassage,
 } from '../src/core/passage';
 import type { PassageSwap } from '../src/core/passage';
+import {
+	analyzeSentence,
+	fluencyIssues,
+	paragraphCheck,
+	structuralAlternatives,
+} from '../src/core/structure';
 
 let passed = 0;
 let failed = 0;
@@ -448,10 +454,13 @@ const v4PassageRender = renderPassage(v4PassageResult);
 const v4PassageSwaps = v4PassageResult.segments.flatMap((segment) =>
 	segment.type === 'swap' ? [segment.swap] : [],
 );
+// Spec 2026-11-30 supersedes the v4 swap here: "methodology" is on the
+// protected terminology list, so it is no longer swapped to "method"
+// (methodology and method do not mean the same thing). Cohort still swaps.
 check(
-	'passage v4 word swap lands: methodology becomes method',
-	v4PassageSwaps.some((swap) => swap.original === 'methodology') &&
-		v4PassageRender.includes('The method guided'),
+	'passage v4 protected term stays: methodology is not swapped',
+	!v4PassageSwaps.some((swap) => swap.original === 'methodology') &&
+		v4PassageRender.includes('The methodology guided'),
 	v4PassageRender,
 );
 check(
@@ -982,6 +991,140 @@ if (tapHelpSwap) {
 	}
 	check('dropdown close runs once after mouseup and tick', closes === 1);
 }
+
+// ---- structure-first paraphrasing (spec 2026-11-30) -------------------------
+
+function firstAlt(sentence: string): string {
+	return structuralAlternatives(sentence, 'moderate')[0]?.text ?? '';
+}
+
+eq(
+	'structure: passive to active (spec example)',
+	firstAlt('The error was corrected by the AI.'),
+	'The AI corrected the error.',
+);
+eq(
+	'structure: clause move with pronoun trade (spec example)',
+	firstAlt('Because the article was relevant, I included it.'),
+	'I included the article because it was relevant.',
+);
+eq(
+	'structure: cleft reduction (spec example)',
+	firstAlt('What I found interesting was that the AI identified a connection.'),
+	'I found it interesting that the AI identified a connection.',
+);
+eq(
+	'structure: nominal phrase to verb (spec example)',
+	firstAlt('I made a correction to the reference.'),
+	'I corrected the reference.',
+);
+check(
+	'structure: active to passive offered (spec example)',
+	structuralAlternatives('The AI identified the incorrect year.', 'substantial')
+		.some((alt) => alt.text === 'The incorrect year was identified by the AI.'),
+	structuralAlternatives('The AI identified the incorrect year.', 'substantial')
+		.map((a) => a.text)
+		.join(' | '),
+);
+check(
+	'structure: verb to nominal phrase offered (spec example)',
+	structuralAlternatives('The AI suggested revising the section.', 'substantial')
+		.some(
+			(alt) =>
+				alt.text === 'The AI provided a suggestion for revising the section.',
+		),
+);
+eq(
+	'structure: light strength offers no restructuring',
+	structuralAlternatives('The error was corrected by the AI.', 'light').length,
+	0,
+);
+
+const analysis = analyzeSentence('The error was corrected by the AI.');
+eq('analysis: passive voice detected', analysis.voice, 'passive');
+eq('analysis: passive subject', analysis.subject, 'The error');
+eq(
+	'analysis: dependent clause found',
+	analyzeSentence('Because the article was relevant, I included it.')
+		.dependentClauses.length,
+	1,
+);
+
+eq(
+	'fluency: clean rewrite passes',
+	fluencyIssues(
+		'The error was corrected by the AI.',
+		'The AI corrected the error.',
+	).length,
+	0,
+);
+check(
+	'fluency: repeated word rejected',
+	fluencyIssues('The study examined the results carefully over time.', 'The the study examined results.')
+		.includes('repeated word'),
+);
+
+const protectedResult = paraphrasePassage(
+	'The literature review examined the methodology in detail and the studies used a clear approach to explore the research question fully.',
+	PARAPHRASES,
+	BANK,
+	1,
+	{ strength: 'moderate' },
+);
+const protectedRender = renderPassage(protectedResult);
+check(
+	'protected terms survive a passage paraphrase',
+	protectedRender.includes('literature review') &&
+		protectedRender.includes('methodology') &&
+		protectedRender.includes('research question'),
+	protectedRender,
+);
+check(
+	'paragraph check flags protected term loss',
+	paragraphCheck(
+		'The literature review was thorough.',
+		'The survey of prior work was thorough.',
+	).warnings.some((w) => w.includes('literature review')),
+);
+check(
+	'paragraph check flags excessive passive',
+	paragraphCheck(
+		'',
+		'The data were collected by the team. The results were analysed by the team. The paper was written by the team.',
+	).warnings.includes('excessive passive voice'),
+);
+
+const structuredResult = paraphrasePassage(
+	'The error was corrected by the AI.',
+	PARAPHRASES,
+	BANK,
+	1,
+	{ strength: 'moderate' },
+);
+eq(
+	'engine: structural swap is the rendered default',
+	renderPassage(structuredResult),
+	'The AI corrected the error.',
+);
+check(
+	'engine: structural swap carries its reason label',
+	structuredResult.segments.some(
+		(s) => s.type === 'swap' && s.swap.reason === 'Sentence restructured',
+	),
+);
+const lightResult = paraphrasePassage(
+	'The error was corrected by the AI.',
+	PARAPHRASES,
+	BANK,
+	1,
+	{ strength: 'light' },
+);
+check(
+	'engine: light strength does not restructure',
+	renderPassage(lightResult) === 'The error was corrected by the AI.' ||
+		!renderPassage(lightResult).startsWith('The AI corrected'),
+	renderPassage(lightResult),
+);
 
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed > 0) process.exitCode = 1;

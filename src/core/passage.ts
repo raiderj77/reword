@@ -20,6 +20,28 @@ import {
 	findWholeMatch,
 } from './paraphrase';
 import type { ParaphraseMatch } from './paraphrase';
+import {
+	combineAlternative,
+	mergeProtectedPhrases,
+	splitAlternative,
+	structuralAlternatives,
+} from './structure';
+import type { ChangeReason, ParaphraseStrength } from './structure';
+
+export type { ChangeReason, ParaphraseStrength } from './structure';
+export {
+	analyzeSentence,
+	fluencyIssues,
+	paragraphCheck,
+	structuralAlternatives,
+} from './structure';
+export type { ParagraphReport, SentenceAnalysis } from './structure';
+
+export interface PassageOptions {
+	strength?: ParaphraseStrength;
+	/** Extra protected words/phrases beyond the built-in list. */
+	protectedPhrases?: string[];
+}
 
 export interface PassageSwap {
 	id: number;
@@ -32,6 +54,8 @@ export interface PassageSwap {
 	options: string[];
 	/** Parallel to options: the group-level option index of each. */
 	optionIds: number[];
+	/** Why this change is offered, per the spec's label list. */
+	reason?: ChangeReason;
 }
 
 export type PassageSegment =
@@ -301,6 +325,7 @@ interface PhraseCandidate {
 	original: string;
 	options: string[];
 	optionIds: number[];
+	reason?: ChangeReason;
 }
 
 /** The longest literal run of a pattern, used as a cheap prefilter. */
@@ -375,6 +400,7 @@ function paraphraseCandidates(
 					start: span.start + match.start,
 					end: span.start + match.end,
 					groupKey: `phrase:${entry.id}`,
+					reason: 'Meaning-preserving phrase change',
 					original: match.text,
 					options,
 					optionIds,
@@ -434,6 +460,7 @@ function bankPhraseCandidates(
 				start: match.index,
 				end: match.index + original.length,
 				groupKey: `bankphrase:${entry.headword.toLowerCase()}`,
+				reason: 'Meaning-preserving phrase change',
 				original,
 				options,
 				optionIds,
@@ -505,6 +532,7 @@ function connectiveCandidates(
 				start: match.index,
 				end: match.index + original.length,
 				groupKey: `connective:${headword}`,
+				reason: 'Academic tone',
 				original,
 				options: pool.map((option) =>
 					capitalizeLike(original, option),
@@ -523,11 +551,12 @@ function connectiveCandidates(
  * rendered exactly as written. The final word may carry a regular
  * plural, as in the example.
  */
-const PROTECTED_TERMS = ['work permit'];
-
-function protectedSpans(text: string): { start: number; end: number }[] {
+function protectedSpans(
+	text: string,
+	terms: string[],
+): { start: number; end: number }[] {
 	const spans: { start: number; end: number }[] = [];
-	for (const term of PROTECTED_TERMS) {
+	for (const term of terms) {
 		const words = term.split(/\s+/);
 		const body = words
 			.map((word, index) =>
@@ -547,6 +576,71 @@ function protectedSpans(text: string): { start: number; end: number }[] {
 	return spans;
 }
 
+/**
+ * Whole-sentence structural candidates: the spec's first priority after
+ * preserving meaning. Each alternative becomes one swap whose original
+ * is the full sentence and whose single option is the restructuring, so
+ * the writer can revert it from the same dropdown as any other swap.
+ * Split and combine candidates join at substantial strength.
+ */
+function structuralCandidates(
+	text: string,
+	strength: ParaphraseStrength,
+): PhraseCandidate[] {
+	const out: PhraseCandidate[] = [];
+	const spans = sentenceSpans(text);
+	spans.forEach((span, index) => {
+		const sentence = text.slice(span.start, span.end);
+		// A span after the first sentence starts with the space that
+		// separated it; the replacement must carry that space or the
+		// rendered passage glues the sentences together.
+		const prefix = /^\s*/.exec(sentence)?.[0] ?? '';
+		for (const alt of structuralAlternatives(sentence, strength)) {
+			out.push({
+				start: span.start,
+				end: span.end,
+				groupKey: `structure:${index}:${alt.reason}`,
+				reason: alt.reason,
+				original: sentence,
+				options: [prefix + alt.text.trim()],
+				optionIds: [0],
+			});
+		}
+		const split = splitAlternative(sentence, strength);
+		if (split) {
+			out.push({
+				start: span.start,
+				end: span.end,
+				groupKey: `structure:${index}:split`,
+				reason: split.reason,
+				original: sentence,
+				options: [prefix + split.text.trim()],
+				optionIds: [0],
+			});
+		}
+		const next = spans[index + 1];
+		if (next) {
+			const combined = combineAlternative(
+				sentence,
+				text.slice(next.start, next.end),
+				strength,
+			);
+			if (combined) {
+				out.push({
+					start: span.start,
+					end: next.end,
+					groupKey: `structure:${index}:combine`,
+					reason: combined.reason,
+					original: text.slice(span.start, next.end),
+					options: [combined.text.trim()],
+					optionIds: [0],
+				});
+			}
+		}
+	});
+	return out;
+}
+
 // ---- the engine --------------------------------------------------------------------
 
 /**
@@ -558,7 +652,10 @@ export function paraphrasePassage(
 	paraphraseEntries: ParaphraseEntry[],
 	bankEntries: BankEntry[],
 	version: number,
+	options: PassageOptions = {},
 ): PassageResult {
+	const strength = options.strength ?? 'moderate';
+	const protectedTerms = mergeProtectedPhrases(options.protectedPhrases);
 	const groups = new Map<string, PassageGroup>();
 	const ensureGroup = (key: string, optionCount: number): PassageGroup => {
 		const existing = groups.get(key);
@@ -578,14 +675,18 @@ export function paraphrasePassage(
 	// spans are claimed before every candidate, so no layer swaps inside
 	// them.
 	const candidates = [
+		...structuralCandidates(text, strength),
 		...paraphraseCandidates(text, paraphraseEntries),
 		...bankPhraseCandidates(text, bankEntries),
-		...connectiveCandidates(text, bankEntries),
+		...(strength === 'light'
+			? []
+			: connectiveCandidates(text, bankEntries)),
 	].sort(
 		(a, b) =>
-			b.end - b.start - (a.end - a.start) ||
-			a.start - b.start ||
-			a.groupKey.localeCompare(b.groupKey),
+			b.end - b.start - (a.end - a.start) || a.start - b.start,
+		// Equal spans keep generation order (stable sort): structural
+		// alternatives are generated best-first, and phrase layers run
+		// library before bank before connectives.
 	);
 	interface PlacedSwap {
 		start: number;
@@ -593,13 +694,22 @@ export function paraphrasePassage(
 		swap: PassageSwap;
 	}
 	const placed: PlacedSwap[] = [];
+	const protectedOnly = protectedSpans(text, protectedTerms);
 	const acceptedSpans: { start: number; end: number }[] = [
-		...protectedSpans(text),
+		...protectedOnly,
 	];
 	let nextId = 0;
 	for (const candidate of candidates) {
+		// Structural candidates move whole sentences and carry their
+		// protected terms with them, so a protected span inside the
+		// sentence does not block them; it still blocks every swap that
+		// would rewrite inside the term itself.
+		const isStructural = candidate.groupKey.startsWith('structure:');
 		const overlaps = acceptedSpans.some(
-			(span) => candidate.start < span.end && candidate.end > span.start,
+			(span) =>
+				candidate.start < span.end &&
+				candidate.end > span.start &&
+				!(isStructural && protectedOnly.includes(span)),
 		);
 		if (overlaps) continue;
 		acceptedSpans.push({ start: candidate.start, end: candidate.end });
@@ -616,6 +726,7 @@ export function paraphrasePassage(
 				original: candidate.original,
 				options: candidate.options,
 				optionIds: candidate.optionIds,
+				reason: candidate.reason,
 			},
 		});
 	}
@@ -661,6 +772,13 @@ export function paraphrasePassage(
 			optionIds.push(stemIndex);
 		});
 		if (options.length === 0) continue;
+		// Light strength keeps word choice minimal: only the first, most
+		// natural alternative is offered, and only for a few words. Word
+		// swaps are the last priority in the spec's order, at any strength.
+		if (strength === 'light') {
+			options.splice(1);
+			optionIds.splice(1);
+		}
 		const groupKey = `word:${analysis.headword}`;
 		ensureGroup(groupKey, pool.length);
 		placed.push({
@@ -672,6 +790,7 @@ export function paraphrasePassage(
 				original: token,
 				options,
 				optionIds,
+				reason: 'Word choice improved',
 			},
 		});
 	}
