@@ -1,6 +1,13 @@
 // Plain node test harness for Reword's platform-free core.
 // Bundled and run by tests/build-and-run.mjs (npm test).
 import { deflateRawSync } from 'node:zlib';
+import { readFileSync } from 'node:fs';
+import {
+	appliedChangeCount,
+	buildThreeOptions,
+	DEFAULT_PREFS,
+} from '../src/core/options';
+import { grammarFixes, verifyPreservation } from '../src/core/protect';
 import {
 	applyRewording,
 	buildReplacement,
@@ -1225,6 +1232,234 @@ if (thesisOne) {
 			partial.slice(open.start, open.end) === '[reason one]',
 		JSON.stringify(open),
 	);
+}
+
+// ---- the three-option pipeline (editor spec battery, 2026-12-01) -----------
+{
+	const battery: { name: string; text: string }[] = [
+		{ name: 'one clear sentence', text: 'The committee approved the budget after a lengthy debate.' },
+		{ name: 'grammar errors', text: 'the the results was clear ,and i agreed with them' },
+		{ name: 'one long sentence', text: 'Although the initial results were promising and the participants who completed the full program reported substantial gains in confidence, the researchers cautioned that the small sample and the short follow-up period limited what could be concluded from the data.' },
+		{ name: 'several short sentences', text: 'The sample was small. The survey was brief. The response rate was low.' },
+		{ name: 'repetition paragraph', text: 'The study examined the effect. The study found the effect was strong. The study concluded the effect mattered.' },
+		{ name: 'literature review', text: 'Several studies have examined online learning (Chen, 2019; Patel, 2021). Chen (2019) found that engagement increased, while Patel (2021) reported mixed outcomes.' },
+		{ name: 'methods paragraph', text: 'Participants completed a 20-item questionnaire. Responses were recorded on a 5-point scale and analyzed with SPSS version 29.' },
+		{ name: 'results paragraph', text: 'The treatment group improved by 18.5% (p = .04), while the control group changed by 2.1% between January 2020 and March 2021.' },
+		{ name: 'theoretical paragraph', text: 'Within a sociocultural framework, learning is understood as a mediated process. The theoretical framework guides the analysis of classroom interaction.' },
+		{ name: 'reflective paragraph', text: 'I was uncertain about the observation protocol at first. Over the semester, I noticed that my field notes became more detailed.' },
+		{ name: 'citations and a quotation', text: 'According to Alvarez (2018), families "learn the system by watching one another" in clinic waiting rooms.' },
+		{ name: 'technical terms', text: 'DACA recipients described renewing their work permit every two years. The work permit shaped their employment choices.' },
+		{ name: 'numbers and dates', text: 'Enrollment rose from 1,250 in fall 2019 to 1,480 in fall 2021, a gain of 18.4%.' },
+		{ name: 'cautious language', text: 'The findings may suggest that the intervention could improve retention, although the effect appears modest.' },
+		{ name: 'quotations', text: '"We just figure it out as we go," one parent explained. Several parents described the same approach.' },
+		{ name: 'headings and paragraphs', text: '# Methods\n\nWe interviewed 12 nurses in 2023.\n\n# Results\n\nMost nurses described heavy caseloads.' },
+		{ name: 'a list', text: 'The protocol has three steps:\n- Recruit participants\n- Conduct interviews\n- Code the transcripts' },
+		{ name: 'physics', text: 'The pendulum period depends on length, not on the mass of the bob.' },
+		{ name: 'economics', text: 'When demand rises and supply stays fixed, prices tend to increase.' },
+		{ name: 'mostly unchanged', text: 'Water boils at 100 degrees Celsius at sea level.' },
+		{ name: 'no safe substantial revision', text: '"To be, or not to be" (Shakespeare, 1603).' },
+	];
+	for (const item of battery) {
+		const { options } = buildThreeOptions(item.text, PARAPHRASES, BANK);
+		eq(`battery ${item.name}: exactly three options`, options.length, 3);
+		eq(
+			`battery ${item.name}: labels in order`,
+			options.map((o) => o.label).join(','),
+			'Light,Moderate,Substantial',
+		);
+		for (const option of options) {
+			check(
+				`battery ${item.name}: ${option.label} preserves protected content`,
+				verifyPreservation(item.text, option.text).ok,
+				JSON.stringify(verifyPreservation(item.text, option.text)),
+			);
+			check(
+				`battery ${item.name}: ${option.label} is complete text`,
+				option.text.trim().length > 0,
+			);
+		}
+	}
+
+	const byName = (name: string) =>
+		battery.find((item) => item.name === name) as { name: string; text: string };
+
+	const grammar = buildThreeOptions(byName('grammar errors').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: light fixes doubled words, spacing, and capitalization',
+		grammar.options[0].text.startsWith('The results was clear, and I agreed'),
+		grammar.options[0].text,
+	);
+	check(
+		'pipeline: a missing space after a comma is restored',
+		grammarFixes('Results improved ,and retention rose').text ===
+			'Results improved, and retention rose',
+		grammarFixes('Results improved ,and retention rose').text,
+	);
+	check(
+		'pipeline: grammar fixes carry a high-confidence explanation',
+		grammar.options[0].changes.some(
+			(line) => line.label === 'Grammar correction' && line.confidence === 'high',
+		),
+		JSON.stringify(grammar.options[0].changes),
+	);
+
+	const repetition = buildThreeOptions(byName('repetition paragraph').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: change counts grow light to substantial',
+		appliedChangeCount(repetition.options[0].result) <=
+			appliedChangeCount(repetition.options[1].result) &&
+			appliedChangeCount(repetition.options[1].result) <=
+				appliedChangeCount(repetition.options[2].result),
+		`${appliedChangeCount(repetition.options[0].result)}/${appliedChangeCount(repetition.options[1].result)}/${appliedChangeCount(repetition.options[2].result)}`,
+	);
+
+	const lit = buildThreeOptions(byName('literature review').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: citations survive every option verbatim',
+		lit.options.every(
+			(o) => o.text.includes('(Chen, 2019; Patel, 2021)') && o.text.includes('Chen (2019)'),
+		),
+		lit.options.map((o) => o.text).join(' | '),
+	);
+
+	const cautious = buildThreeOptions(byName('cautious language').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: hedges are never strengthened',
+		cautious.options.every(
+			(o) =>
+				o.text.includes('may suggest') &&
+				o.text.includes('could') &&
+				o.text.includes('appears') &&
+				!/\bprove[sd]?\b|\bproven\b/.test(o.text),
+		),
+		cautious.options.map((o) => o.text).join(' | '),
+	);
+
+	const quoted = buildThreeOptions(byName('quotations').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: quotations survive verbatim',
+		quoted.options.every((o) =>
+			o.text.includes('"We just figure it out as we go,"'),
+		),
+	);
+
+	const headed = buildThreeOptions(byName('headings and paragraphs').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: headings and paragraph structure survive',
+		headed.options.every(
+			(o) =>
+				o.text.includes('# Methods') &&
+				o.text.includes('# Results') &&
+				o.text.split('\n\n').length === 4,
+		),
+		headed.options[2].text,
+	);
+
+	const listed = buildThreeOptions(byName('a list').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: list items survive',
+		listed.options.every(
+			(o) =>
+				o.text.includes('- Recruit participants') &&
+				o.text.includes('- Conduct interviews') &&
+				o.text.includes('- Code the transcripts'),
+		),
+		listed.options[2].text,
+	);
+
+	const dnc = buildThreeOptions(byName('technical terms').text, PARAPHRASES, BANK, {
+		...DEFAULT_PREFS,
+		doNotChange: ['DACA recipients'],
+	});
+	check(
+		'pipeline: the Do Not Change list holds in every option',
+		dnc.options.every(
+			(o) => o.text.includes('DACA recipients') && !o.text.includes('beneficiaries'),
+		),
+		dnc.options.map((o) => o.text).join(' | '),
+	);
+
+	const minimal = buildThreeOptions(
+		'The results demonstrate a significant improvement in student performance.',
+		PARAPHRASES,
+		BANK,
+		{ ...DEFAULT_PREFS, minimalChange: true },
+	);
+	check(
+		'pipeline: minimal change returns the grammar-fixed original at every level',
+		minimal.options.every((o) => o.text === minimal.baseText),
+		minimal.options.map((o) => o.text).join(' | '),
+	);
+
+	const voiceOn = buildThreeOptions(
+		'The results demonstrate a significant improvement in student performance.',
+		PARAPHRASES,
+		BANK,
+		{ ...DEFAULT_PREFS, preserveVoice: true },
+	);
+	const voiceOff = buildThreeOptions(
+		'The results demonstrate a significant improvement in student performance.',
+		PARAPHRASES,
+		BANK,
+		{ ...DEFAULT_PREFS, preserveVoice: false },
+	);
+	check(
+		'pipeline: preserve my voice never adds word swaps to moderate',
+		appliedChangeCount(voiceOn.options[1].result) <=
+			appliedChangeCount(voiceOff.options[1].result),
+	);
+
+	const clear = buildThreeOptions(byName('mostly unchanged').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: clear writing is left alone at light and moderate (voice preserved)',
+		clear.options[0].unchanged && clear.options[1].unchanged,
+		clear.options.map((o) => o.text).join(' | '),
+	);
+	check(
+		'pipeline: measures stay protected at every level',
+		clear.options.every((o) => o.text.includes('100 degrees Celsius')),
+		clear.options.map((o) => o.text).join(' | '),
+	);
+	const locked = buildThreeOptions(byName('no safe substantial revision').text, PARAPHRASES, BANK);
+	check(
+		'pipeline: protected-only text stays exactly as written',
+		locked.options.every((o) => o.text === byName('no safe substantial revision').text),
+		locked.options.map((o) => o.text).join(' | '),
+	);
+
+	check(
+		'verify: a lost quotation fails',
+		!verifyPreservation('"Stay here," she said in 2020.', 'She said it in 2020.').ok,
+	);
+	check(
+		'verify: an invented number fails',
+		!verifyPreservation('Scores improved.', 'Scores improved by 40 points.').ok,
+	);
+	check(
+		'verify: a weakened hedge fails',
+		!verifyPreservation(
+			'The findings may suggest a link.',
+			'The findings prove a link.',
+		).ok,
+	);
+	check(
+		'verify: identical text passes',
+		verifyPreservation(
+			'In 2020, 40% agreed (Lee, 2020).',
+			'In 2020, 40% agreed (Lee, 2020).',
+		).ok,
+	);
+
+	for (const file of ['src/core/options.ts', 'src/core/protect.ts', 'src/core/passage.ts', 'src/core/structure.ts']) {
+		const source = readFileSync(file, 'utf8');
+		check(
+			`offline: ${file} makes no network calls`,
+			!source.includes('fetch(') &&
+				!source.includes('XMLHttpRequest') &&
+				!source.includes('WebSocket') &&
+				!source.includes('navigator.sendBeacon'),
+		);
+	}
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

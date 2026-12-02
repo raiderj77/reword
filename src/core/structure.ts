@@ -24,6 +24,48 @@ export type ChangeReason =
 	| 'Meaning-preserving phrase change'
 	| 'No change recommended';
 
+/** How safe a class of change is, per the editor spec: grammar and
+ * punctuation are high, restructuring and repetition removal are
+ * medium, vocabulary changes are low and stay out of the light option
+ * beyond the bank's first alternative. */
+export type Confidence = 'high' | 'medium' | 'low';
+
+export function confidenceForReason(reason: ChangeReason): Confidence {
+	switch (reason) {
+		case 'Grammar improvement':
+			return 'high';
+		case 'Sentence restructured':
+		case 'Repetition removed':
+		case 'Concision':
+		case 'Clarity improvement':
+			return 'medium';
+		default:
+			return 'low';
+	}
+}
+
+/** The change-explanation labels the panel shows, mapped from the
+ * engine's internal reasons. */
+export function specLabelForReason(reason: ChangeReason): string {
+	switch (reason) {
+		case 'Grammar improvement':
+			return 'Grammar correction';
+		case 'Sentence restructured':
+			return 'Sentence restructuring';
+		case 'Repetition removed':
+			return 'Repetition removed';
+		case 'Concision':
+		case 'Clarity improvement':
+			return 'Clarity improved';
+		case 'Academic tone':
+		case 'Word choice improved':
+		case 'Meaning-preserving phrase change':
+			return 'Vocabulary improved';
+		case 'No change recommended':
+			return 'No change recommended';
+	}
+}
+
 export interface StructuralAlternative {
 	text: string;
 	reason: ChangeReason;

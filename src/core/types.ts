@@ -48,12 +48,23 @@ export interface Library {
 
 export type PanelPlacement = 'right' | 'bottom';
 
+export interface ParaphrasePrefsData {
+	minimalChange: boolean;
+	preserveVoice: boolean;
+	concise: boolean;
+	tone: 'neutral' | 'formal' | 'natural' | 'simpler';
+}
+
 export interface RewordData {
 	placement: PanelPlacement;
 	libraries: Library[];
 	activeLibraryId: string | null;
 	/** Ids of bundled templates the writer has starred. */
 	templateFavorites: string[];
+	/** The writer's Do Not Change list, one entry per line. Local only. */
+	doNotChange: string;
+	/** Document-level paraphrase preferences. Local only. */
+	paraphrasePrefs: ParaphrasePrefsData;
 }
 
 export const DEFAULT_DATA: RewordData = {
@@ -61,4 +72,11 @@ export const DEFAULT_DATA: RewordData = {
 	libraries: [],
 	activeLibraryId: null,
 	templateFavorites: [],
+	doNotChange: '',
+	paraphrasePrefs: {
+		minimalChange: false,
+		preserveVoice: true,
+		concise: false,
+		tone: 'neutral',
+	},
 };

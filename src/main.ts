@@ -63,6 +63,11 @@ export default class RewordPlugin extends Plugin {
 			libraries: stored?.libraries ?? [],
 			activeLibraryId: stored?.activeLibraryId ?? null,
 			templateFavorites: stored?.templateFavorites ?? [],
+			doNotChange: stored?.doNotChange ?? '',
+			paraphrasePrefs: {
+				...DEFAULT_DATA.paraphrasePrefs,
+				...(stored?.paraphrasePrefs ?? {}),
+			},
 		};
 	}
 

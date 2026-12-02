@@ -28,11 +28,17 @@ import {
 } from './structure';
 import type { ChangeReason, ParaphraseStrength } from './structure';
 
-export type { ChangeReason, ParaphraseStrength } from './structure';
+export type {
+	ChangeReason,
+	Confidence,
+	ParaphraseStrength,
+} from './structure';
 export {
 	analyzeSentence,
+	confidenceForReason,
 	fluencyIssues,
 	paragraphCheck,
+	specLabelForReason,
 	structuralAlternatives,
 } from './structure';
 export type { ParagraphReport, SentenceAnalysis } from './structure';
