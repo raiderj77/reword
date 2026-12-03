@@ -1,8 +1,12 @@
-// The bundled sentence templates, carried over from the Argument
-// Library project (the owner's own content, reused here on his word,
-// 2026-11-30). A template is a model sentence with bracketed
-// placeholders the writer fills with their own wording; the guidance
-// line says when to use it and is never inserted.
+// The bundled phrasebank. The first 120 entries were carried over
+// from the Argument Library project (the owner's own content, reused
+// here on his word, 2026-11-30); the rest were authored for Reword
+// on 2026-12-02, when the library was reorganized onto the
+// rhetorical taxonomy of a research paper (introduction through
+// acknowledgements) and expanded to 860 entries. A template is a
+// model sentence with bracketed placeholders the writer fills with
+// their own wording; the guidance line says when to use it and is
+// never inserted.
 
 export interface TemplatePlaceholder {
 	token: string;
@@ -33,30 +37,99 @@ export interface TemplatePurpose {
 }
 
 export const TEMPLATE_SECTIONS: TemplateSection[] = [
-	{ id: 'thesis', name: 'Thesis and main-argument statements' },
-	{ id: 'introduction', name: 'Introduction starters' },
-	{ id: 'topic-sentences', name: 'Body paragraph topic sentences' },
-	{ id: 'frameworks', name: 'Body paragraph frameworks' },
-	{ id: 'conclusions', name: 'Conclusions' },
+	{ id: 'introduction', name: 'Introduction' },
+	{ id: 'problem-solution', name: 'Problem, solution and difficulties' },
+	{ id: 'literature-review', name: 'Literature review' },
+	{ id: 'previous-evidence', name: 'Previous evidence and findings' },
+	{ id: 'research-gap', name: 'Research gap' },
+	{ id: 'your-work', name: 'Your work' },
+	{ id: 'section-scope', name: 'Section introduction and scope' },
+	{ id: 'methods', name: 'Materials and methods' },
+	{ id: 'measurements', name: 'Measurements and calculations' },
+	{ id: 'technical-statements', name: 'Technical statements' },
+	{ id: 'data-collection', name: 'Data collection and processing' },
+	{ id: 'data-analysis', name: 'Data analysis and presentation' },
+	{ id: 'statistics', name: 'Statistics' },
+	{ id: 'errors-discrepancies', name: 'Errors and discrepancies' },
+	{ id: 'results', name: 'Results' },
+	{ id: 'discussion', name: 'Discussion and conclusions' },
+	{ id: 'acknowledgements', name: 'Acknowledgements' },
 	{ id: 'transitions', name: 'Transitions' },
 ];
 
 export const TEMPLATE_PURPOSES: TemplatePurpose[] = [
-	{ id: 'context', name: 'Setting context' },
-	{ id: 'summarizing', name: 'Summarizing another view' },
-	{ id: 'quotation', name: 'Introducing a quotation or paraphrase' },
-	{ id: 'position', name: 'Stating a position' },
-	{ id: 'agreement', name: 'Agreement and extension' },
+	{ id: 'position', name: 'Position' },
+	{ id: 'background', name: 'Background' },
+	{ id: 'opening', name: 'Opening' },
+	{ id: 'synthesis', name: 'Synthesis' },
+	{ id: 'key-work', name: 'Key work' },
 	{ id: 'disagreement', name: 'Disagreement' },
-	{ id: 'concession', name: 'Concession and qualification' },
-	{ id: 'evidence', name: 'Presenting evidence' },
-	{ id: 'interpretation', name: 'Interpretation' },
-	{ id: 'synthesis', name: 'Source synthesis' },
-	{ id: 'objections', name: 'Objections and responses' },
-	{ id: 'limitations', name: 'Limitations' },
+	{ id: 'agreement', name: 'Agreement' },
 	{ id: 'significance', name: 'Significance' },
-	{ id: 'connecting', name: 'Connecting ideas' },
-	{ id: 'example', name: 'Giving an example' },
+	{ id: 'limitations', name: 'Limitations' },
+	{ id: 'interpretation', name: 'Interpretation' },
+	{ id: 'conclusion', name: 'Conclusion' },
+	{ id: 'connecting', name: 'Connecting' },
+	{ id: 'importance', name: 'Importance' },
+	{ id: 'aim', name: 'Aim' },
+	{ id: 'definition', name: 'Definition' },
+	{ id: 'outline', name: 'Outline' },
+	{ id: 'overview', name: 'Overview' },
+	{ id: 'findings', name: 'Findings' },
+	{ id: 'support', name: 'Support' },
+	{ id: 'contradiction', name: 'Contradiction' },
+	{ id: 'trends', name: 'Trends' },
+	{ id: 'problem', name: 'Problem' },
+	{ id: 'difficulty', name: 'Difficulty' },
+	{ id: 'solution', name: 'Solution' },
+	{ id: 'evaluation', name: 'Evaluation' },
+	{ id: 'gap', name: 'Gap' },
+	{ id: 'limitation-of-prior', name: 'Limitation of prior' },
+	{ id: 'unanswered', name: 'Unanswered' },
+	{ id: 'justification', name: 'Justification' },
+	{ id: 'contribution', name: 'Contribution' },
+	{ id: 'approach', name: 'Approach' },
+	{ id: 'novelty', name: 'Novelty' },
+	{ id: 'scope', name: 'Scope' },
+	{ id: 'roadmap', name: 'Roadmap' },
+	{ id: 'design', name: 'Design' },
+	{ id: 'participants', name: 'Participants' },
+	{ id: 'ethics', name: 'Ethics' },
+	{ id: 'procedure', name: 'Procedure' },
+	{ id: 'materials', name: 'Materials' },
+	{ id: 'measures', name: 'Measures' },
+	{ id: 'calculation', name: 'Calculation' },
+	{ id: 'instruments', name: 'Instruments' },
+	{ id: 'variables', name: 'Variables' },
+	{ id: 'description', name: 'Description' },
+	{ id: 'classification', name: 'Classification' },
+	{ id: 'process', name: 'Process' },
+	{ id: 'collection', name: 'Collection' },
+	{ id: 'sampling', name: 'Sampling' },
+	{ id: 'timing', name: 'Timing' },
+	{ id: 'recording', name: 'Recording' },
+	{ id: 'analysis', name: 'Analysis' },
+	{ id: 'comparison', name: 'Comparison' },
+	{ id: 'presentation', name: 'Presentation' },
+	{ id: 'software', name: 'Software' },
+	{ id: 'reporting', name: 'Reporting' },
+	{ id: 'correlation', name: 'Correlation' },
+	{ id: 'effect', name: 'Effect' },
+	{ id: 'error', name: 'Error' },
+	{ id: 'handling', name: 'Handling' },
+	{ id: 'discrepancy', name: 'Discrepancy' },
+	{ id: 'anomaly', name: 'Anomaly' },
+	{ id: 'concession', name: 'Concession' },
+	{ id: 'addition', name: 'Addition' },
+	{ id: 'contrast', name: 'Contrast' },
+	{ id: 'cause-effect', name: 'Cause effect' },
+	{ id: 'presenting', name: 'Presenting' },
+	{ id: 'key-finding', name: 'Key finding' },
+	{ id: 'surprise', name: 'Surprise' },
+	{ id: 'implications', name: 'Implications' },
+	{ id: 'future-work', name: 'Future work' },
+	{ id: 'thanks', name: 'Thanks' },
+	{ id: 'funding', name: 'Funding' },
 ];
 
 export interface TemplateFilter {

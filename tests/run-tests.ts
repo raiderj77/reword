@@ -1144,9 +1144,93 @@ import {
 	filterTemplates,
 	firstOpenPlaceholder,
 } from '../src/core/templates';
-import { TEMPLATES } from '../src/data';
+import { AWL_SUBLISTS, TEMPLATES } from '../src/data';
+import {
+	awlSublist,
+	awlTierLabel,
+	frequencyTierLabel,
+} from '../src/core/frequency';
+import { classifyStatement } from '../src/core/ideas';
 
-check('templates: 120 bundled entries ship', TEMPLATES.length === 120);
+check('awl: 570 families ship', Object.keys(AWL_SUBLISTS).length === 570);
+eq('awl: analyse is sublist 1', awlSublist('analyse', AWL_SUBLISTS), 1);
+eq(
+	'awl: american spelling analyze still matches',
+	awlSublist('analyze', AWL_SUBLISTS),
+	1,
+);
+eq(
+	'awl: investigation matches its family',
+	awlSublist('investigation', AWL_SUBLISTS),
+	4,
+);
+eq(
+	'awl: analysis matches analyse family',
+	awlSublist('analysis', AWL_SUBLISTS),
+	1,
+);
+eq('awl: unlisted word has no tier', awlSublist('banana', AWL_SUBLISTS), null);
+eq(
+	'awl: sublist 1 reads as core academic',
+	awlTierLabel(1),
+	'core academic word',
+);
+eq(
+	'awl: tier label resolves through a word',
+	frequencyTierLabel('significant', AWL_SUBLISTS),
+	'core academic word',
+);
+check(
+	'ideas: gap sentence routes to research gap',
+	classifyStatement(
+		'Little is known about the long-term effects of the treatment.',
+	).some((r) => r.section === 'research-gap' && r.purpose === 'gap'),
+);
+check(
+	'ideas: methods sentence routes to methods',
+	classifyStatement(
+		'Participants were randomly assigned to two groups.',
+	).some((r) => r.section === 'methods'),
+);
+check(
+	'ideas: results sentence routes to results',
+	classifyStatement(
+		'The results showed a significant increase in scores.',
+	).some((r) => r.section === 'results'),
+);
+check(
+	'ideas: aim sentence routes to your work',
+	classifyStatement(
+		'The aim of this study is to examine the effect.',
+	).some((r) => r.section === 'your-work' && r.purpose === 'aim'),
+);
+check(
+	'ideas: plain sentence routes nowhere',
+	classifyStatement('The cat sat on the mat.').length === 0,
+);
+
+check('templates: 860 phrasebank entries ship', TEMPLATES.length === 860);
+check(
+	'templates: every section of the taxonomy has entries',
+	TEMPLATE_SECTIONS.every((s) =>
+		TEMPLATES.some((t) => t.section === s.id),
+	),
+);
+check(
+	'templates: placeholders cover exactly the body tokens',
+	TEMPLATES.every((t) => {
+		const tokens = new Set(t.body.match(/\[[^\]]+\]/g) ?? []);
+		const listed = new Set(t.placeholders.map((p) => p.token));
+		return (
+			tokens.size === listed.size &&
+			[...tokens].every((token) => listed.has(token))
+		);
+	}),
+);
+check(
+	'templates: every entry carries guidance',
+	TEMPLATES.every((t) => t.guidance.trim().length > 0),
+);
 check(
 	'templates: every entry sits in a known section',
 	TEMPLATES.every((t) =>
@@ -1175,12 +1259,12 @@ const noFilter = {
 eq(
 	'templates: no filter returns all',
 	filterTemplates(TEMPLATES, noFilter).length,
-	120,
+	860,
 );
 eq(
-	'templates: section filter counts thesis entries',
-	filterTemplates(TEMPLATES, { ...noFilter, section: 'thesis' }).length,
-	15,
+	'templates: section filter counts methods entries',
+	filterTemplates(TEMPLATES, { ...noFilter, section: 'methods' }).length,
+	55,
 );
 check(
 	'templates: purpose filter keeps only matching entries',
@@ -1547,7 +1631,7 @@ if (thesisOne) {
 		nounUse.options.map((o) => o.text).join(' | '),
 	);
 
-	for (const file of ['src/core/options.ts', 'src/core/protect.ts', 'src/core/passage.ts', 'src/core/structure.ts']) {
+	for (const file of ['src/core/options.ts', 'src/core/protect.ts', 'src/core/passage.ts', 'src/core/structure.ts', 'src/core/frequency.ts', 'src/core/ideas.ts']) {
 		const source = readFileSync(file, 'utf8');
 		check(
 			`offline: ${file} makes no network calls`,

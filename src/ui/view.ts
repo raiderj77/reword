@@ -7,7 +7,10 @@ import {
 	WorkspaceLeaf,
 } from 'obsidian';
 import type RewordPlugin from '../main';
-import { BANK, PARAPHRASES, TEMPLATES } from '../data';
+import { AWL_SUBLISTS, BANK, PARAPHRASES, TEMPLATES } from '../data';
+import { classifyStatement } from '../core/ideas';
+import type { IdeaRoute } from '../core/ideas';
+import { frequencyTierLabel } from '../core/frequency';
 import {
 	TEMPLATE_PURPOSES,
 	TEMPLATE_SECTIONS,
@@ -106,6 +109,9 @@ export class RewordView extends ItemView {
 	private templateSection: string | null = null;
 	private templatePurpose: string | null = null;
 	private templateQuery = '';
+	private ideasResultsEl!: HTMLDivElement;
+	private templateSectionSelect!: HTMLSelectElement;
+	private templatePurposeSelect!: HTMLSelectElement;
 	private templateFavoritesOnly = false;
 	private openTemplateId: string | null = null;
 	private templateValues = new Map<string, string>();
@@ -190,12 +196,98 @@ export class RewordView extends ItemView {
 			cls: 'reword-dark-button',
 		});
 		another.addEventListener('click', () => this.anotherVersion());
+		const ideas = actionRow.createEl('button', {
+			text: 'Paraphrasing ideas',
+			cls: 'reword-dark-button',
+		});
+		ideas.addEventListener('click', () => this.renderIdeas());
 
 		this.buildParaphraseControls(section);
 
 		this.paraphraseResultsEl = section.createDiv({
 			cls: 'reword-results',
 		});
+		this.ideasResultsEl = section.createDiv({
+			cls: 'reword-results',
+		});
+	}
+
+	/**
+	 * Paraphrasing ideas: read the current text as a statement in a
+	 * paper, name what it is doing, and route to the phrasebank
+	 * templates written for that job.
+	 */
+	private renderIdeas(): void {
+		const el = this.ideasResultsEl;
+		el.empty();
+		const text =
+			this.threeOptions?.originalText ??
+			this.passage?.target.text ??
+			this.target?.text ??
+			'';
+		if (!text.trim()) {
+			el.createDiv({
+				cls: 'reword-note',
+				text: 'Select a sentence or paraphrase something first, then ask for ideas for it.',
+			});
+			return;
+		}
+		const routes = classifyStatement(text);
+		if (routes.length === 0) {
+			el.createDiv({
+				cls: 'reword-note',
+				text: 'No clear statement type spotted in that text. Browse the Phrasebank by section instead.',
+			});
+			return;
+		}
+		const sectionName = (id: string) =>
+			TEMPLATE_SECTIONS.find((s) => s.id === id)?.name ?? id;
+		const purposeName = (id: string) =>
+			TEMPLATE_PURPOSES.find((p) => p.id === id)?.name ?? id;
+		const [top] = routes;
+		if (!top) return;
+		el.createDiv({
+			cls: 'reword-match-line',
+			text: `This reads as: ${sectionName(top.section)} · ${purposeName(top.purpose)}`,
+		});
+		for (const route of routes) {
+			this.renderIdeaRoute(el, route, sectionName, purposeName);
+		}
+	}
+
+	private renderIdeaRoute(
+		el: HTMLElement,
+		route: IdeaRoute,
+		sectionName: (id: string) => string,
+		purposeName: (id: string) => string,
+	): void {
+		const matches = filterTemplates(TEMPLATES, {
+			section: route.section,
+			purpose: route.purpose,
+			query: '',
+			favoritesOnly: false,
+			favorites: new Set(),
+		});
+		const row = el.createDiv({ cls: 'reword-row' });
+		row.createSpan({
+			cls: 'reword-match-line',
+			text: `${sectionName(route.section)} · ${purposeName(route.purpose)} (${matches.length})`,
+		});
+		const show = row.createEl('button', {
+			text: 'Show in Phrasebank',
+			cls: 'reword-small-button',
+		});
+		show.addEventListener('click', () => {
+			this.templateSection = route.section;
+			this.templatePurpose = route.purpose;
+			this.templateSectionSelect.value = route.section;
+			this.templatePurposeSelect.value = route.purpose;
+			this.renderTemplates();
+			this.showTemplates();
+		});
+		for (const entry of matches.slice(0, 3)) {
+			el.createDiv({ cls: 'reword-note', text: entry.body });
+		}
 	}
 
 	/** The editor-spec controls: voice and tone preferences plus the
@@ -299,7 +391,7 @@ export class RewordView extends ItemView {
 
 	private buildTemplatesSection(container: HTMLElement): void {
 		const section = container.createDiv({ cls: 'reword-section' });
-		section.createEl('h4', { text: 'Templates' });
+		section.createEl('h4', { text: 'Phrasebank' });
 
 		const sectionSelect = section.createEl('select', {
 			cls: 'reword-library-select',
@@ -314,6 +406,7 @@ export class RewordView extends ItemView {
 			});
 			option.value = item.id;
 		}
+		this.templateSectionSelect = sectionSelect;
 		sectionSelect.addEventListener('change', () => {
 			this.templateSection = sectionSelect.value || null;
 			this.renderTemplates();
@@ -332,6 +425,7 @@ export class RewordView extends ItemView {
 			});
 			option.value = item.id;
 		}
+		this.templatePurposeSelect = purposeSelect;
 		purposeSelect.addEventListener('change', () => {
 			this.templatePurpose = purposeSelect.value || null;
 			this.renderTemplates();
@@ -1063,6 +1157,11 @@ export class RewordView extends ItemView {
 							`also: ${entry.alternatives.slice(0, 4).join(', ')}`,
 						);
 					if (entry.register) parts.push(entry.register);
+					const tier = frequencyTierLabel(
+						entry.chosen,
+						AWL_SUBLISTS,
+					);
+					if (tier) parts.push(tier);
 					if (entry.note) parts.push(entry.note);
 					el.createDiv({
 						cls: 'reword-note',
@@ -1311,8 +1410,9 @@ export class RewordView extends ItemView {
 					? [entry.headword, ...entry.alternatives]
 					: [...entry.alternatives];
 			for (const option of options) {
+				const tier = frequencyTierLabel(option, AWL_SUBLISTS);
 				select.createEl('option', {
-					text: option,
+					text: tier ? `${option} · ${tier}` : option,
 					attr: { value: option },
 				});
 			}
