@@ -14,10 +14,12 @@
 import type { BankEntry, ParaphraseEntry } from './types';
 import {
 	confidenceForReason,
+	currentReplacement,
 	paraphrasePassage,
 	renderPassage,
 	specLabelForReason,
 } from './passage';
+import { lookupWord } from './bank';
 import type { ParaphraseStrength, PassageResult } from './passage';
 import {
 	grammarFixes,
@@ -38,6 +40,12 @@ export interface RewordPrefs {
 	/** Drop swaps that make the text longer. */
 	concise: boolean;
 	tone: TonePreference;
+	/** The professor's posture (Jason, 2026-12-02): synonyms lead at
+	 * every level so the writer sees the range of English, each swap
+	 * carries a teaching note, and Substantial leans formal unless a
+	 * plainer tone was chosen. Overrides the preserve-voice word-swap
+	 * filter while on. */
+	professorMode: boolean;
 }
 
 export const DEFAULT_PREFS: RewordPrefs = {
@@ -46,6 +54,7 @@ export const DEFAULT_PREFS: RewordPrefs = {
 	preserveVoice: true,
 	concise: false,
 	tone: 'neutral',
+	professorMode: true,
 };
 
 export interface ChangeSummaryLine {
@@ -155,43 +164,30 @@ export function summarizeChanges(
 	);
 }
 
-/** Bias a result's group choices toward a tone preference by picking,
- * per group, the alternative that fits: the shortest for simpler
- * wording, the longest for a more formal register. Neutral and
- * natural keep the engine's own ordering. */
-function applyToneBias(result: PassageResult, tone: TonePreference): void {
-	if (tone !== 'simpler' && tone !== 'formal') return;
-	const byGroup = new Map<string, Map<number, string>>();
-	for (const segment of result.segments) {
-		if (segment.type !== 'swap') continue;
-		const swap = segment.swap;
-		let options = byGroup.get(swap.groupKey);
-		if (!options) {
-			options = new Map();
-			byGroup.set(swap.groupKey, options);
-		}
-		swap.options.forEach((option, at) => {
-			const id = swap.optionIds[at];
-			if (id !== undefined && !options.has(id)) options.set(id, option);
-		});
+const FORMAL_REGISTERS = ['Academic', 'Formal', 'Professional'];
+const PLAIN_REGISTERS = ['General'];
+
+/**
+ * Which bank registers should supply the default alternatives for a
+ * level. Tone is honored through the bank's own register labels, so
+ * "more formal" means alternatives the bank itself marks Academic or
+ * Formal come first, and "simpler" means General ones do. Word length
+ * is never a proxy for register: the longest alternative is often the
+ * worst fit, which is exactly the misfit the professor standard
+ * exists to prevent (Jason, 2026-12-02).
+ */
+function registerPreferenceFor(
+	prefs: RewordPrefs,
+	level: ParaphraseStrength,
+): string[] | undefined {
+	if (prefs.tone === 'formal') return FORMAL_REGISTERS;
+	if (prefs.tone === 'simpler') return PLAIN_REGISTERS;
+	if (prefs.professorMode && level === 'substantial') {
+		// The Substantial option is the register lesson: the elevated
+		// version of the writer's own words.
+		return FORMAL_REGISTERS;
 	}
-	for (const [groupKey, options] of byGroup) {
-		const group = result.groups.get(groupKey);
-		if (!group || group.choice < 0 || options.size < 2) continue;
-		let bestId = group.choice;
-		let bestLength = options.get(group.choice)?.length ?? -1;
-		for (const [id, option] of options) {
-			const better =
-				tone === 'simpler'
-					? option.length < bestLength
-					: option.length > bestLength;
-			if (better) {
-				bestId = id;
-				bestLength = option.length;
-			}
-		}
-		group.choice = bestId;
-	}
+	return undefined;
 }
 
 /** Post-choice preference filters, applied per group. */
@@ -211,6 +207,7 @@ function applyPreferenceFilters(
 		if (!group || group.choice < 0) continue;
 		if (
 			prefs.preserveVoice &&
+			!prefs.professorMode &&
 			level !== 'substantial' &&
 			swap.reason === 'Word choice improved'
 		) {
@@ -277,8 +274,8 @@ function buildLevel(
 	const result = paraphrasePassage(baseText, paraphrases, bank, version, {
 		strength: level,
 		protectedPhrases,
+		registerPreference: registerPreferenceFor(prefs, level),
 	});
-	applyToneBias(result, prefs.tone);
 	applyPreferenceFilters(result, level, prefs);
 	const candidateText = renderPassage(result);
 	const report = verifyPreservation(originalText, candidateText);
@@ -321,6 +318,81 @@ export function buildVerifiedLevel(
 	if (outcome.report.ok) return { result: outcome.result, fellBack: false };
 	if (fallback) return { result: cloneResult(fallback), fellBack: true };
 	return { result: emptyResult(baseText), fellBack: true };
+}
+
+export interface ProfessorNote {
+	/** The writer's original word or phrase. */
+	original: string;
+	/** The replacement this option currently uses. */
+	chosen: string;
+	/** Other alternatives the bank offers for the same word. */
+	alternatives: string[];
+	/** The bank's register label for the word, when known. */
+	register: string;
+	/** The bank's usage note, when one exists. */
+	note?: string;
+}
+
+/**
+ * The professor's teaching notes for one option: every applied word
+ * or phrase swap, with the alternatives that were considered and the
+ * bank's register and usage guidance. This is how the writer learns
+ * the range of a word instead of just receiving a replacement.
+ * Capped so the panel stays readable.
+ */
+export function professorNotes(
+	result: PassageResult,
+	bank: BankEntry[],
+	limit = 12,
+): ProfessorNote[] {
+	const notes: ProfessorNote[] = [];
+	const seen = new Set<string>();
+	for (const segment of result.segments) {
+		if (segment.type !== 'swap') continue;
+		const swap = segment.swap;
+		if (
+			swap.reason !== 'Word choice improved' &&
+			swap.reason !== 'Meaning-preserving phrase change'
+		)
+			continue;
+		const group = result.groups.get(swap.groupKey);
+		if (!group || group.choice < 0) continue;
+		if (seen.has(swap.groupKey)) continue;
+		seen.add(swap.groupKey);
+		const chosen = currentReplacement(result, swap);
+		if (chosen === swap.original) continue;
+		let alternatives: string[] = [];
+		let register = '';
+		let note: string | undefined;
+		if (swap.groupKey.startsWith('word:')) {
+			const headword = swap.groupKey.slice('word:'.length);
+			const lookup = lookupWord(headword, bank);
+			const pool = new Set<string>();
+			for (const entry of lookup.matches) {
+				if (!register) register = entry.register;
+				if (!note && entry.note) note = entry.note;
+				for (const alt of entry.alternatives) pool.add(alt);
+			}
+			alternatives = [...pool].filter(
+				(alt) =>
+					alt.toLowerCase() !== chosen.toLowerCase() &&
+					alt.toLowerCase() !== swap.original.toLowerCase(),
+			);
+		} else {
+			alternatives = swap.options.filter(
+				(option) => option !== chosen && option !== swap.original,
+			);
+		}
+		notes.push({
+			original: swap.original,
+			chosen,
+			alternatives,
+			register,
+			note,
+		});
+		if (notes.length >= limit) break;
+	}
+	return notes;
 }
 
 /** The full pipeline: exactly three verified options for any input. */

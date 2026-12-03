@@ -53,6 +53,7 @@ export interface ParaphrasePrefsData {
 	preserveVoice: boolean;
 	concise: boolean;
 	tone: 'neutral' | 'formal' | 'natural' | 'simpler';
+	professorMode: boolean;
 }
 
 export interface RewordData {
@@ -78,5 +79,6 @@ export const DEFAULT_DATA: RewordData = {
 		preserveVoice: true,
 		concise: false,
 		tone: 'neutral',
+		professorMode: true,
 	},
 };

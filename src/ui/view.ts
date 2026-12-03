@@ -37,6 +37,7 @@ import type {
 import {
 	buildThreeOptions,
 	buildVerifiedLevel,
+	professorNotes,
 	summarizeChanges,
 } from '../core/options';
 import type { RewordOption, RewordPrefs } from '../core/options';
@@ -93,6 +94,7 @@ export class RewordView extends ItemView {
 		selected: ParaphraseStrength;
 		states: Map<ParaphraseStrength, PassageState>;
 		target: CapturedTarget;
+		professor: boolean;
 	} | null = null;
 	private lastAppliedOriginal: CapturedTarget | null = null;
 	private statusEl!: HTMLDivElement;
@@ -219,6 +221,9 @@ export class RewordView extends ItemView {
 				void this.plugin.savePluginData();
 			});
 		};
+		addToggle('Professor mode', prefs.professorMode, (value) => {
+			this.plugin.data.paraphrasePrefs.professorMode = value;
+		});
 		addToggle('Preserve my voice', prefs.preserveVoice, (value) => {
 			this.plugin.data.paraphrasePrefs.preserveVoice = value;
 		});
@@ -277,6 +282,7 @@ export class RewordView extends ItemView {
 			preserveVoice: stored.preserveVoice,
 			concise: stored.concise,
 			tone: stored.tone,
+			professorMode: stored.professorMode,
 		};
 	}
 
@@ -934,11 +940,12 @@ export class RewordView extends ItemView {
 	// its own Copy button.
 
 	private runThreeOptions(target: CapturedTarget): void {
+		const prefs = this.currentPrefs();
 		const built = buildThreeOptions(
 			target.text,
 			PARAPHRASES,
 			BANK,
-			this.currentPrefs(),
+			prefs,
 		);
 		const states = new Map<ParaphraseStrength, PassageState>();
 		for (const option of built.options) {
@@ -955,6 +962,7 @@ export class RewordView extends ItemView {
 			selected: 'moderate',
 			states,
 			target,
+			professor: prefs.professorMode,
 		};
 		this.passage = states.get('moderate') ?? null;
 		this.openDropdown = null;
@@ -1038,6 +1046,30 @@ export class RewordView extends ItemView {
 						),
 					);
 			});
+		}
+		if (three.professor && selected) {
+			const notes = professorNotes(selected.result, BANK, 8);
+			if (notes.length > 0) {
+				el.createDiv({
+					cls: 'reword-match-line',
+					text: "Professor's notes",
+				});
+				for (const entry of notes) {
+					const parts = [
+						`${entry.original} → ${entry.chosen}`,
+					];
+					if (entry.alternatives.length > 0)
+						parts.push(
+							`also: ${entry.alternatives.slice(0, 4).join(', ')}`,
+						);
+					if (entry.register) parts.push(entry.register);
+					if (entry.note) parts.push(entry.note);
+					el.createDiv({
+						cls: 'reword-note',
+						text: parts.join(' · '),
+					});
+				}
+			}
 		}
 		const state = this.passage;
 		this.renderApplyActions(

@@ -6,6 +6,7 @@ import {
 	appliedChangeCount,
 	buildThreeOptions,
 	DEFAULT_PREFS,
+	professorNotes,
 } from '../src/core/options';
 import { grammarFixes, verifyPreservation } from '../src/core/protect';
 import {
@@ -1283,7 +1284,10 @@ if (thesisOne) {
 	const byName = (name: string) =>
 		battery.find((item) => item.name === name) as { name: string; text: string };
 
-	const grammar = buildThreeOptions(byName('grammar errors').text, PARAPHRASES, BANK);
+	const grammar = buildThreeOptions(byName('grammar errors').text, PARAPHRASES, BANK, {
+		...DEFAULT_PREFS,
+		professorMode: false,
+	});
 	check(
 		'pipeline: light fixes doubled words, spacing, and capitalization',
 		grammar.options[0].text.startsWith('The results was clear, and I agreed'),
@@ -1304,13 +1308,25 @@ if (thesisOne) {
 	);
 
 	const repetition = buildThreeOptions(byName('repetition paragraph').text, PARAPHRASES, BANK);
+	// Revision weight, not raw swap count: a substantial combine is one
+	// swap whose original spans whole sentences, so it must weigh more
+	// than the word swaps it replaces.
+	const changedWeight = (result: (typeof repetition.options)[0]['result']): number => {
+		let weight = 0;
+		for (const segment of result.segments) {
+			if (segment.type !== 'swap') continue;
+			const group = result.groups.get(segment.swap.groupKey);
+			if (group && group.choice >= 0) weight += segment.swap.original.length;
+		}
+		return weight;
+	};
 	check(
-		'pipeline: change counts grow light to substantial',
-		appliedChangeCount(repetition.options[0].result) <=
-			appliedChangeCount(repetition.options[1].result) &&
-			appliedChangeCount(repetition.options[1].result) <=
-				appliedChangeCount(repetition.options[2].result),
-		`${appliedChangeCount(repetition.options[0].result)}/${appliedChangeCount(repetition.options[1].result)}/${appliedChangeCount(repetition.options[2].result)}`,
+		'pipeline: revision weight grows light to substantial',
+		changedWeight(repetition.options[0].result) <=
+			changedWeight(repetition.options[1].result) &&
+			changedWeight(repetition.options[1].result) <=
+				changedWeight(repetition.options[2].result),
+		`${changedWeight(repetition.options[0].result)}/${changedWeight(repetition.options[1].result)}/${changedWeight(repetition.options[2].result)}`,
 	);
 
 	const lit = buildThreeOptions(byName('literature review').text, PARAPHRASES, BANK);
@@ -1395,13 +1411,13 @@ if (thesisOne) {
 		'The results demonstrate a significant improvement in student performance.',
 		PARAPHRASES,
 		BANK,
-		{ ...DEFAULT_PREFS, preserveVoice: true },
+		{ ...DEFAULT_PREFS, preserveVoice: true, professorMode: false },
 	);
 	const voiceOff = buildThreeOptions(
 		'The results demonstrate a significant improvement in student performance.',
 		PARAPHRASES,
 		BANK,
-		{ ...DEFAULT_PREFS, preserveVoice: false },
+		{ ...DEFAULT_PREFS, preserveVoice: false, professorMode: false },
 	);
 	check(
 		'pipeline: preserve my voice never adds word swaps to moderate',
@@ -1409,7 +1425,10 @@ if (thesisOne) {
 			appliedChangeCount(voiceOff.options[1].result),
 	);
 
-	const clear = buildThreeOptions(byName('mostly unchanged').text, PARAPHRASES, BANK);
+	const clear = buildThreeOptions(byName('mostly unchanged').text, PARAPHRASES, BANK, {
+		...DEFAULT_PREFS,
+		professorMode: false,
+	});
 	check(
 		'pipeline: clear writing is left alone at light and moderate (voice preserved)',
 		clear.options[0].unchanged && clear.options[1].unchanged,
@@ -1448,6 +1467,84 @@ if (thesisOne) {
 			'In 2020, 40% agreed (Lee, 2020).',
 			'In 2020, 40% agreed (Lee, 2020).',
 		).ok,
+	);
+
+	check(
+		'professor: mode is on by default',
+		DEFAULT_PREFS.professorMode === true,
+	);
+	const profOn = buildThreeOptions(
+		'The results demonstrate a significant improvement in student performance.',
+		PARAPHRASES,
+		BANK,
+		{ ...DEFAULT_PREFS, preserveVoice: true, professorMode: true },
+	);
+	const profOff = buildThreeOptions(
+		'The results demonstrate a significant improvement in student performance.',
+		PARAPHRASES,
+		BANK,
+		{ ...DEFAULT_PREFS, preserveVoice: true, professorMode: false },
+	);
+	check(
+		'professor: synonyms lead at moderate even with voice preserved',
+		appliedChangeCount(profOn.options[1].result) >
+			appliedChangeCount(profOff.options[1].result),
+		`${appliedChangeCount(profOn.options[1].result)} vs ${appliedChangeCount(profOff.options[1].result)}`,
+	);
+	const notes = professorNotes(profOn.options[1].result, BANK);
+	check(
+		'professor: notes teach the swaps the option makes',
+		notes.length > 0 &&
+			notes.every((n) => n.chosen !== n.original) &&
+			notes.some((n) => n.alternatives.length > 0),
+		JSON.stringify(notes).slice(0, 300),
+	);
+	const guarded = buildThreeOptions(
+		'The methodology demonstrates a significant improvement.',
+		PARAPHRASES,
+		BANK,
+		{ ...DEFAULT_PREFS, professorMode: true },
+	);
+	check(
+		'professor: protected terms get no synonym note and no swap',
+		professorNotes(guarded.options[2].result, BANK).every(
+			(n) => n.original.toLowerCase() !== 'methodology',
+		) && guarded.options.every((o) => o.text.includes('methodology')),
+		guarded.options.map((o) => o.text).join(' | '),
+	);
+
+	// Part-of-speech guard: a plural noun must never be offered a verb.
+	const laneSentence =
+		'The findings show a clear pattern, and regular feedback may improve the final draft because it helps writers address weak claims.';
+	const guardedOptions = buildThreeOptions(laneSentence, PARAPHRASES, BANK);
+	check(
+		'pos guard: "weak claims" never becomes "weak argues"',
+		guardedOptions.options.every((o) => !o.text.includes('argues')),
+		guardedOptions.options.map((o) => o.text).join(' | '),
+	);
+	const verbUse = buildThreeOptions(
+		'He claims that the treatment works well.',
+		PARAPHRASES,
+		BANK,
+	);
+	check(
+		'pos guard: verb use of claims still swaps to a verb',
+		/He (states|asserts|argues|contends|maintains|alleges) that/.test(
+			verbUse.options[2].text,
+		),
+		verbUse.options[2].text,
+	);
+	const nounUse = buildThreeOptions(
+		'The study was published in March.',
+		PARAPHRASES,
+		BANK,
+	);
+	check(
+		'pos guard: determiner-led study never becomes a verb form',
+		nounUse.options.every(
+			(o) => !/The (examines|investigates|examined|investigated)/.test(o.text),
+		),
+		nounUse.options.map((o) => o.text).join(' | '),
 	);
 
 	for (const file of ['src/core/options.ts', 'src/core/protect.ts', 'src/core/passage.ts', 'src/core/structure.ts']) {
